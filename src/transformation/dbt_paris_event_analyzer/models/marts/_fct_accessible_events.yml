@@ -1,0 +1,32 @@
+models:
+  - name: fct_accessible_events
+    description: "Current events declaring at least one accessibility feature (BR-6), today's first."
+    columns:
+      - name: event_id
+        description: "Event identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: accessibility_features
+        description: "Declared features, comma separated."
+        data_tests:
+          - not_null
+
+unit_tests:
+  - name: dn6_features_are_listed_for_accessible_events_only
+    model: fct_accessible_events
+    given:
+      - input: ref('dim_events')
+        format: dict
+        rows:
+          - {event_id: two_features, is_accessible: true}
+          - {event_id: none, is_accessible: false}
+      - input: ref('stg_paris_events__events')
+        format: dict
+        rows:
+          - {event_id: two_features, is_pmr_accessible: true, is_blind_accessible: false, is_deaf_accessible: true, has_sign_language: false, is_mental_accessible: false}
+          - {event_id: none, is_pmr_accessible: false, is_blind_accessible: false, is_deaf_accessible: false, has_sign_language: false, is_mental_accessible: false}
+    expect:
+      format: dict
+      rows:
+        - {event_id: two_features, accessibility_features: "reduced mobility, deaf"}
