@@ -22,6 +22,7 @@ Source of truth for the DataNova product rules, agreed in the Canvas workshop. E
 | BR-4 | An event with time slots happens today if one of its upcoming slots starts today. | DN-3 | `int_event_schedule` |
 | BR-5 | An ongoing event happens today if today is between its start and end dates. | DN-3 | `dim_events` |
 | BR-6 | An event is accessible if it declares at least one accessibility feature. | DN-6 | `dim_events` |
+| BR-7 | Descriptions and price details are plain text: third-party HTML is never passed on. | DN-5 | `stg_paris_events__events` |
 
 ## Edge cases
 

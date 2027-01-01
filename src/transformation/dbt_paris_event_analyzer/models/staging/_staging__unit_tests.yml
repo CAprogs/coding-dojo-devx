@@ -1,0 +1,17 @@
+unit_tests:
+  - name: dn5_description_and_price_are_plain_text
+    description: "BR-7: third-party HTML becomes plain text, paragraphs become lines, empty HTML becomes NULL."
+    model: stg_paris_events__events
+    given:
+      - input: ref('raw_events')
+        format: dict
+        rows:
+          - id: rich
+            description: '<p>Hello&nbsp;<a href="https://example.org">world</a></p><p>Rock &amp; roll<br/>Line 3</p><script>alert(1)</script>'
+            price_detail: "<p></p><p></p>"
+    expect:
+      format: dict
+      rows:
+        - event_id: rich
+          description: "Hello world\nRock & roll\nLine 3"
+          price_detail: null
