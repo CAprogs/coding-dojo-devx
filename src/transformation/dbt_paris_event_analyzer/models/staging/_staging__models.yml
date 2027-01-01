@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_paris_events__events
+    description: "One row per event of the Que Faire à Paris dataset, renamed, typed and cleaned."
+    columns:
+      - name: event_id
+        description: "Unique identifier of the event (`id` in the source)."
+        data_tests:
+          - unique
+          - not_null
+      - name: template_id
+        description: "Identifier of the event template (`event_id` in the source)."
+
+  - name: stg_paris_events__occurrences
+    description: "One row per time slot of an event. Events without a detailed schedule have no row."
+    columns:
+      - name: event_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_paris_events__events')
+                field: event_id
+      - name: starts_at
+        data_tests:
+          - not_null
