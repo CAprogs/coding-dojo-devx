@@ -1,0 +1,20 @@
+# Copy to ~/.agents/model-routers/ (Windows: %USERPROFILE%\.agents\model-routers\),
+# then enable the setting `chat.copilot.modelRouter.enabled` in VS Code (preview).
+version: 1
+display-name: Dojo router
+description: Sonnet by default, Opus to design SQL, a light model for small fixes.
+switching: auto
+routes:
+  # The first route is the fallback
+  - name: default
+    model: sonnet
+    effort: medium
+    when: Anything that no other route matches.
+  - name: design
+    model: opus
+    effort: high
+    when: Designing a model, a business rule or a test strategy before any SQL is written.
+  - name: quick
+    model: [haiku, sonnet]
+    effort: low
+    when: Small mechanical edits such as renames, YAML descriptions or lint fixes.
