@@ -9,11 +9,15 @@ models:
           - unique
           - not_null
       - name: full_address
-        description: "Street and postal code of the venue."
+        description: "BR-2: `<street> <postal code>` when both are present and not blank, otherwise NULL."
       - name: is_accessible
-        description: "At least one accessibility feature is declared."
+        description: "BR-6: at least one accessibility feature is declared."
+      - name: latitude
+        description: "BR-3: NULL when there is no address."
+      - name: longitude
+        description: "BR-3: NULL when there is no address."
       - name: is_happening_today
-        description: "The event has an upcoming time slot today."
+        description: "BR-4 and BR-5: an upcoming time slot today, or an ongoing event whose date range covers today."
 
   - name: fct_today_events
     description: "Events happening today in Paris; today is the day of the dbt run."
