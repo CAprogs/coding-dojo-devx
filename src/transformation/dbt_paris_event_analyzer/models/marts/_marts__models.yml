@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: dim_events
+    description: "One row per current event (not ended), with its address, accessibility and next time slot."
+    columns:
+      - name: event_id
+        data_tests:
+          - unique
+          - not_null
+      - name: full_address
+        description: "Street and postal code of the venue."
+      - name: is_accessible
+        description: "At least one accessibility feature is declared."
+      - name: is_happening_today
+        description: "The event has an upcoming time slot today."
+
+  - name: fct_today_events
+    description: "Events happening today in Paris; today is the day of the dbt run."
+    columns:
+      - name: event_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: agg_events_by_tag
+    description: "Number of current events per tag."
+    columns:
+      - name: tag
+        data_tests:
+          - unique
+          - not_null
+      - name: nb_events
+        data_tests:
+          - not_null

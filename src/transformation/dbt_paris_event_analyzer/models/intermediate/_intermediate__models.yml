@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: int_event_schedule
+    description: "Upcoming time slots summarised per event. Events without a detailed schedule have no row."
+    columns:
+      - name: event_id
+        data_tests:
+          - unique
+          - not_null
+      - name: has_occurrence_today
+        description: "An upcoming time slot starts today."
