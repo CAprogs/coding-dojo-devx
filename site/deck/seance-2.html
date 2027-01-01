@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="fr" data-title-fr="Coding Dojo DevX · Diapos séance 2" data-title-en="Coding Dojo DevX · Slides session 2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coding Dojo DevX · Diapos séance 2</title>
+  <link rel="icon" href="../assets/signe.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../vendor/ippon-brand.css">
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#003CDC"/></marker></defs>
+</svg>
+<main class="deck">
+  <section class="slide dark title" data-start="0:00" data-min="10" data-fr="Warm-up" data-en="Warm-up">
+    <img class="signe" src="../assets/signe.svg" alt="">
+    <h1><strong>Coding Dojo</strong> <span class="light">DevX</span></h1>
+    <p class="sub"><span lang="fr">Séance 2 : qualité, viz, Agents window, REX</span><span lang="en">Session 2: quality, viz, Agents window, retrospective</span></p>
+    <p class="meta"><span lang="fr">Le support à suivre : <strong>caprogs.github.io/coding-dojo-devx</strong></span><span lang="en">Follow along at <strong>caprogs.github.io/coding-dojo-devx</strong></span></p>
+    <img class="logo" src="../assets/logo-blanc.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Faire vérifier que le poste est toujours prêt : uv run just preflight.</span><span lang="en">Have everyone check their machine is still ready: uv run just preflight.</span></li>
+      <li><span lang="fr">Ouvrir la vue présentateur avec S.</span><span lang="en">Open the presenter view with S.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Warm-up · 0:00 · 10 min</span><span lang="en">Session 2 · Warm-up · 0:00 · 10 min</span></p>
+    <h2><span lang="fr"><strong>Au programme</strong> 4 heures</span><span lang="en"><strong>Agenda</strong> 4 hours</span></h2>
+    <div class="body"><table><thead><tr><th><span lang="fr">Début</span><span lang="en">Start</span></th><th><span lang="fr">Bloc</span><span lang="en">Block</span></th><th><span lang="fr">Durée</span><span lang="en">Length</span></th><th><span lang="fr">Ce que tu produis</span><span lang="en">What you produce</span></th></tr></thead><tbody><tr><td>0:00</td><td><span lang="fr">Warm-up : les meilleurs prompts</span><span lang="en">Warm-up: best prompts</span></td><td>10 min</td><td><span lang="fr">une bibliothèque de prompts</span><span lang="en">a prompt library</span></td></tr><tr><td>0:10</td><td><span lang="fr">Kata 3 · tests, hooks, routeur</span><span lang="en">Kata 3 · tests, hooks, router</span></td><td>50 min</td><td><span lang="fr">des tests et des garde-fous</span><span lang="en">tests and guardrails</span></td></tr><tr><td>1:00</td><td><span lang="fr">Kata 4 · viz et skills</span><span lang="en">Kata 4 · viz and skills</span></td><td>60 min</td><td><span lang="fr">un tableau de bord, un skill</span><span lang="en">a dashboard, a skill</span></td></tr><tr class="pause"><td>2:00</td><td><span lang="fr">Pause</span><span lang="en">Break</span></td><td>15 min</td><td></td></tr><tr><td>2:15</td><td><span lang="fr">Labo Agents window</span><span lang="en">Agents window lab</span></td><td>50 min</td><td><span lang="fr">un agent relecteur</span><span lang="en">a reviewer agent</span></td></tr><tr><td>3:05</td><td><span lang="fr">Kata 5 · en parallèle</span><span lang="en">Kata 5 · in parallel</span></td><td>25 min</td><td><span lang="fr">2 ou 3 stories de bout en bout</span><span lang="en">2 or 3 stories end to end</span></td></tr><tr><td>3:30</td><td><span lang="fr">REX et ouverture</span><span lang="en">Retrospective</span></td><td>30 min</td><td><span lang="fr">un engagement chacun</span><span lang="en">one commitment each</span></td></tr></tbody></table></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Rappeler la règle : on lit chaque commande avant de l’approuver.</span><span lang="en">Repeat the rule: read every command before approving it.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide" data-timer="10">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Warm-up · 0:00 · 10 min</span><span lang="en">Session 2 · Warm-up · 0:00 · 10 min</span></p>
+    <h2><span lang="fr"><strong>Les meilleurs prompts</strong> de la séance 1</span><span lang="en"><strong>Best prompts</strong> from session 1</span></h2>
+    <div class="body"><div class="cols wide-left"><ol class="steps"><li><span lang="fr">Retrouver son prompt le plus efficace</span><span lang="en">Find your most effective prompt</span> <span class="time">· 2 min</span></li><li><span lang="fr">Le partager avec le résultat obtenu</span><span lang="en">Share it with what it produced</span> <span class="time">· 3 min</span></li><li><span lang="fr">Dégager ce qu’ils ont en commun</span><span lang="en">Work out what they have in common</span> <span class="time">· 5 min</span></li></ol><div class="card"><h3><span lang="fr">À chercher</span><span lang="en">Look for</span></h3><ul><li><span lang="fr">le contexte donné</span><span lang="en">the context given</span></li><li><span lang="fr">la preuve exigée</span><span lang="en">the proof required</span></li><li><span lang="fr">le périmètre</span><span lang="en">the scope</span></li></ul></div></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Utiliser un document partagé : c’est la première bibliothèque de prompts de l’équipe.</span><span lang="en">Use a shared document: it is the team’s first prompt library.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide" data-start="0:10" data-min="50" data-fr="Kata 3" data-en="Kata 3">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Kata 3 · 0:10 · 50 min</span><span lang="en">Session 2 · Kata 3 · 0:10 · 50 min</span></p>
+    <h2><span lang="fr"><strong>Kata 3</strong> d’abord rouge, ensuite vert</span><span lang="en"><strong>Kata 3</strong> red first, then green</span></h2>
+    <div class="body"><figure><svg class="diagram" viewBox="0 0 1680 160" role="img" aria-label="De la règle au test rouge puis vert / From rule to failing test to passing test"><rect class="outline" x="0" y="0" width="288" height="160"/><text x="144.0" y="74.0" text-anchor="middle" class="t"><tspan lang="fr">Règle métier</tspan><tspan lang="en">Business rule</tspan></text><text x="144.0" y="112.0" text-anchor="middle" class="s">BR-n · DN-2 · DN-3</text><path class="link" d="M288 80 H340"/><rect class="outline" x="348" y="0" width="288" height="160"/><text x="492.0" y="74.0" text-anchor="middle" class="t"><tspan lang="fr">Test unitaire</tspan><tspan lang="en">Unit test</tspan></text><text x="492.0" y="112.0" text-anchor="middle" class="s"><tspan lang="fr">lignes minimales</tspan><tspan lang="en">minimal rows</tspan></text><path class="link" d="M636 80 H688"/><rect class="ko" x="696" y="0" width="288" height="160"/><text x="840.0" y="74.0" text-anchor="middle" class="t"><tspan lang="fr">Rouge</tspan><tspan lang="en">Red</tspan></text><text x="840.0" y="112.0" text-anchor="middle" class="s"><tspan lang="fr">le test mord</tspan><tspan lang="en">the test bites</tspan></text><path class="link" d="M984 80 H1036"/><rect class="outline" x="1044" y="0" width="288" height="160"/><text x="1188.0" y="74.0" text-anchor="middle" class="t"><tspan lang="fr">Correctif</tspan><tspan lang="en">Fix</tspan></text><text x="1188.0" y="112.0" text-anchor="middle" class="s"><tspan lang="fr">sans toucher au test</tspan><tspan lang="en">test left untouched</tspan></text><path class="link" d="M1332 80 H1384"/><rect class="ok" x="1392" y="0" width="288" height="160"/><text x="1536.0" y="74.0" text-anchor="middle" class="t"><tspan lang="fr">Vert</tspan><tspan lang="en">Green</tspan></text><text x="1536.0" y="112.0" text-anchor="middle" class="s"><tspan lang="fr">preuve</tspan><tspan lang="en">proof</tspan></text></svg></figure><div class="cols" style="margin-top:56px"><div class="card"><h3>DN-2</h3><p><span lang="fr">Jamais d’adresse incomplète, ni de point sur la carte sans adresse.</span><span lang="en">Never an incomplete address, nor a map pin without an address.</span></p></div><div class="card"><h3>DN-3</h3><p><span lang="fr">Les événements permanents ont lieu aujourd’hui.</span><span lang="en">Ongoing events happen today.</span></p></div></div><div class="callout"><p><span lang="fr">Un test écrit après le correctif, et jamais vu rouge, ne prouve rien.</span><span lang="en">A test written after the fix, and never seen red, proves nothing.</span></p></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Faire coller la sortie rouge dans la pull request.</span><span lang="en">Have them paste the red output into the pull request.</span></li>
+      <li><span lang="fr">Les tests d’acceptation de course/checks/acceptance sont ceux de la responsable produit : l’agent ne les a pas écrits.</span><span lang="en">The acceptance tests in course/checks/acceptance belong to the product owner: the agent did not write them.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Kata 3 · 0:10 · 50 min</span><span lang="en">Session 2 · Kata 3 · 0:10 · 50 min</span></p>
+    <h2><span lang="fr"><strong>Un test unitaire</strong> la règle, en exemples</span><span lang="en"><strong>A unit test</strong> the rule, as examples</span></h2>
+    <div class="body top"><div class="cols wide-left"><pre class="tight"><code>unit_tests:
+  - name: dn3_ongoing_events_happen_today
+    model: dim_events
+    given:
+      - input: ref('stg_paris_events__events')
+        rows:
+          - {event_id: ongoing_expo,
+             date_start: "2000-01-01",
+             date_end: "2099-12-31"}
+      - input: ref('int_event_schedule')
+        rows: []
+    expect:
+      rows:
+        - {event_id: ongoing_expo,
+           is_happening_today: true}</code></pre><div><ul><li><span lang="fr">des lignes minimales</span><span lang="en">minimal rows</span></li><li><span lang="fr">des dates en 2000 ou 2099 : le test ne périme pas</span><span lang="en">dates in 2000 or 2099: the test never expires</span></li><li><span lang="fr">aucune donnée réelle</span><span lang="en">no real data</span></li><li><span lang="fr">relu <strong>avant</strong> le correctif : il définit la règle</span><span lang="en">reviewed <strong>before</strong> the fix: it defines the rule</span></li></ul><pre><code>uv run just dbt-unit</code></pre></div></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">La demande précise : « Ne modifie aucun modèle » puis, au correctif, « sans modifier les tests ».</span><span lang="en">The request says “do not change any model” and then, for the fix, “without changing the tests”.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Kata 3 · 0:10 · 50 min</span><span lang="en">Session 2 · Kata 3 · 0:10 · 50 min</span></p>
+    <h2><span lang="fr"><strong>Un hook</strong> s’exécute, que le modèle le veuille ou non</span><span lang="en"><strong>A hook</strong> runs whether the model likes it or not</span></h2>
+    <div class="body"><figure><svg class="diagram" viewBox="0 0 1680 450" role="img" aria-label="Flux des hooks avant et après un outil / Hook flow before and after a tool"><rect class="deep" x="0" y="150" width="250" height="130"/><text style="fill:#fff" x="125.0" y="209.0" text-anchor="middle" class="t"><tspan lang="fr">L’agent</tspan><tspan lang="en">The agent</tspan></text><text style="fill:#fff" x="125.0" y="247.0" text-anchor="middle" class="s"><tspan lang="fr">veut agir</tspan><tspan lang="en">wants to act</tspan></text><rect class="full" x="360" y="150" width="330" height="130"/><text style="fill:#fff" x="525.0" y="209.0" text-anchor="middle" class="mono">preToolUse</text><text style="fill:#fff" x="525.0" y="247.0" text-anchor="middle" class="s">guard.py</text><rect class="outline" x="810" y="150" width="300" height="130"/><text x="960.0" y="209.0" text-anchor="middle" class="t"><tspan lang="fr">L’outil</tspan><tspan lang="en">The tool</tspan></text><text x="960.0" y="247.0" text-anchor="middle" class="s"><tspan lang="fr">s’exécute</tspan><tspan lang="en">runs</tspan></text><rect class="full" x="1230" y="150" width="330" height="130"/><text style="fill:#fff" x="1395.0" y="209.0" text-anchor="middle" class="mono">postToolUse</text><text style="fill:#fff" x="1395.0" y="247.0" text-anchor="middle" class="s">dbt_parse.py</text><path class="link" d="M250 215 H352"/><path class="link" d="M690 215 H802"/><path class="link" d="M1110 215 H1222"/><text x="748" y="190" text-anchor="middle" class="s">allow</text><path class="link" d="M525 150 C525 20 125 20 125 142"/><text x="325" y="36" text-anchor="middle" class="t"><tspan lang="fr">deny + raison</tspan><tspan lang="en">deny + reason</tspan></text><path class="link" d="M1395 280 C1395 420 125 420 125 288"/><text x="760" y="425" text-anchor="middle" class="t"><tspan lang="fr">additionalContext : les erreurs reviennent à l’agent</tspan><tspan lang="en">additionalContext: errors go back to the agent</tspan></text></svg></figure><div class="callout"><p><span lang="fr">Le hook est un script lancé par le harnais avant ou après une action de l’agent (préversion).</span><span lang="en">A hook is a script the harness runs before or after an agent action (preview).</span></p></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">La différence avec AGENTS.md : ici ce n’est plus le modèle qui décide.</span><span lang="en">The difference with AGENTS.md: the model no longer decides.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Kata 3 · 0:10 · 50 min</span><span lang="en">Session 2 · Kata 3 · 0:10 · 50 min</span></p>
+    <h2><span lang="fr"><strong>Garde-fou</strong> pas frontière</span><span lang="en"><strong>Guardrail</strong> not a boundary</span></h2>
+    <div class="body top"><div class="cols commands"><div><h3>.github/hooks/guardrails.json</h3><pre class="tight"><code>{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      { "type": "command",
+        "command": "uv run --no-sync python .github/hooks/guard.py",
+        "timeoutSec": 15 }
+    ]
+  }
+}</code></pre></div><div><div class="card"><h3><span lang="fr">Dans l’ordre</span><span lang="en">In this order</span></h3><ul><li><span lang="fr">écrire le script</span><span lang="en">write the script</span></li><li><span lang="fr">le tester à la main</span><span lang="en">test it by hand</span></li><li><span lang="fr"><strong>puis</strong> le déclarer</span><span lang="en"><strong>then</strong> declare it</span></li><li><span lang="fr">vérifier avec <code>echo dbt run --target prod</code></span><span lang="en">check with <code>echo dbt run --target prod</code></span></li></ul></div><div class="callout snug"><p><span lang="fr">Un <code>preToolUse</code> qui plante refuse toutes les actions.</span><span lang="en">A crashing <code>preToolUse</code> denies every action.</span></p></div><div class="callout snug"><p><span lang="fr">Ce hook lit du texte, il se contourne.</span><span lang="en">This hook reads text; it can be worked around.</span></p></div></div></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Dépannage : retirer guardrails.json, corriger le script, le remettre.</span><span lang="en">Troubleshooting: remove guardrails.json, fix the script, put it back.</span></li>
+      <li><span lang="fr">Si les hooks sont désactivés par l’organisation, kata_check rejoue le hook avec des événements simulés.</span><span lang="en">If the organisation disables hooks, kata_check replays the hook with simulated events.</span></li>
+      <li><span lang="fr">Un délai dépassé laisse passer l’action.</span><span lang="en">A timeout lets the action through.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Kata 3 · 0:10 · 50 min</span><span lang="en">Session 2 · Kata 3 · 0:10 · 50 min</span></p>
+    <h2><span lang="fr"><strong>Model router</strong> le bon modèle pour la tâche</span><span lang="en"><strong>Model router</strong> the right model for the task</span></h2>
+    <div class="body"><figure><svg class="diagram" viewBox="0 0 1600 520" role="img" aria-label="Le routeur envoie chaque demande vers un modèle selon la tâche / The router sends each request to a model depending on the task"><rect class="deep" x="0" y="190" width="270" height="130"/><text style="fill:#fff" x="135.0" y="265.0" text-anchor="middle" class="t"><tspan lang="fr">Demande</tspan><tspan lang="en">Request</tspan></text><rect class="full" x="380" y="190" width="300" height="130"/><text style="fill:#fff" x="530.0" y="249.0" text-anchor="middle" class="t">Dojo router</text><text style="fill:#fff" x="530.0" y="287.0" text-anchor="middle" class="s"><tspan lang="fr">selon le « when »</tspan><tspan lang="en">based on “when”</tspan></text><rect class="outline" x="840" y="0" width="760" height="130"/><text x="1220.0" y="59.0" text-anchor="middle" class="t">opus · effort high</text><text x="1220.0" y="97.0" text-anchor="middle" class="s"><tspan lang="fr">concevoir un modèle, une règle, des tests</tspan><tspan lang="en">design a model, a rule, tests</tspan></text><rect class="box" x="840" y="190" width="760" height="130"/><text x="1220.0" y="249.0" text-anchor="middle" class="t">sonnet · effort medium</text><text x="1220.0" y="287.0" text-anchor="middle" class="s"><tspan lang="fr">tout le reste (repli)</tspan><tspan lang="en">everything else (fallback)</tspan></text><rect class="outline" x="840" y="380" width="760" height="130"/><text x="1220.0" y="439.0" text-anchor="middle" class="t"><tspan lang="fr">haiku, puis sonnet · effort low</tspan><tspan lang="en">haiku, then sonnet · effort low</tspan></text><text x="1220.0" y="477.0" text-anchor="middle" class="s"><tspan lang="fr">renommages, YAML, lint</tspan><tspan lang="en">renames, YAML, lint</tspan></text><path class="link" d="M270 255 H372"/><path class="link" d="M680 230 C760 230 750 65 832 65"/><path class="link" d="M680 255 H832"/><path class="link" d="M680 280 C760 280 750 445 832 445"/></svg></figure><p class="small after"><span lang="fr">Copier le gabarit dans <code>~/.agents/model-routers/</code>, activer <code>chat.copilot.modelRouter.enabled</code> (préversion).</span><span lang="en">Copy the template to <code>~/.agents/model-routers/</code>, enable <code>chat.copilot.modelRouter.enabled</code> (preview).</span></p></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Poser une question de conception puis demander un renommage, et regarder quel modèle a répondu.</span><span lang="en">Ask a design question, then a rename, and check which model answered.</span></li>
+      <li><span lang="fr">Indisponible : choisir le modèle à la main, ou Auto.</span><span lang="en">Not available: pick the model by hand, or Auto.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide" data-timer="50">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Kata 3 · 0:10 · 50 min</span><span lang="en">Session 2 · Kata 3 · 0:10 · 50 min</span></p>
+    <h2><span lang="fr"><strong>À toi</strong> 50 minutes</span><span lang="en"><strong>Your turn</strong> 50 minutes</span></h2>
+    <div class="body top"><div class="cols wide-left"><ol class="steps"><li><span lang="fr">Écrire les tests et les voir échouer</span><span lang="en">Write the tests and watch them fail</span> <span class="time">· 15 min</span></li><li><span lang="fr">Corriger jusqu’au vert</span><span lang="en">Fix until green</span> <span class="time">· 10 min</span></li><li><span lang="fr">Poser le hook de garde</span><span lang="en">Add the guard hook</span> <span class="time">· 15 min</span></li><li><span lang="fr">Router les modèles, puis ouvrir la pull request</span><span lang="en">Route the models, then open the pull request</span> <span class="time">· 10 min</span></li></ol><figure class="capture" data-src="captures/model-router.png"><p><span lang="fr">Capture d’écran : le sélecteur avec Dojo router</span><span lang="en">Screenshot: the picker showing Dojo router</span></p><p class="file">captures/model-router.png</p></figure></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Référence : ERROR=2 avant, PASS=2 après, puis build complet PASS=25.</span><span lang="en">Reference: ERROR=2 before, PASS=2 after, then full build PASS=25.</span></li>
+      <li><span lang="fr">Tests de repli : course/fallbacks/kata-3/.</span><span lang="en">Fallback tests: course/fallbacks/kata-3/.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide" data-start="1:00" data-min="60" data-fr="Kata 4" data-en="Kata 4">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Kata 4 · 1:00 · 60 min</span><span lang="en">Session 2 · Kata 4 · 1:00 · 60 min</span></p>
+    <h2><span lang="fr"><strong>Kata 4</strong> un tableau de bord versionné</span><span lang="en"><strong>Kata 4</strong> a versioned dashboard</span></h2>
+    <div class="body top"><figure><svg class="diagram" viewBox="0 0 1680 150" role="img" aria-label="Les trois blocs d’un tableau dbt-charts / The three blocks of a dbt-charts board"><rect class="outline" x="0" y="0" width="460" height="150"/><text x="230.0" y="69.0" text-anchor="middle" class="mono">queries</text><text x="230.0" y="107.0" text-anchor="middle" class="s"><tspan lang="fr">le SQL calcule</tspan><tspan lang="en">SQL computes</tspan></text><rect class="outline" x="610" y="0" width="460" height="150"/><text x="840.0" y="69.0" text-anchor="middle" class="mono">charts</text><text x="840.0" y="107.0" text-anchor="middle" class="s"><tspan lang="fr">on branche des colonnes</tspan><tspan lang="en">columns are mapped</tspan></text><rect class="outline" x="1220" y="0" width="460" height="150"/><text x="1450.0" y="69.0" text-anchor="middle" class="mono">rows</text><text x="1450.0" y="107.0" text-anchor="middle" class="s"><tspan lang="fr">la mise en page</tspan><tspan lang="en">the layout</tspan></text><path class="link" d="M460 75 H602"/><path class="link" d="M1070 75 H1212"/></svg></figure><div class="cols" style="margin-top:48px"><pre><code>queries:
+  tags:
+    sql: |
+      SELECT tag, nb_events
+      FROM {{ ref('agg_events_by_tag') }}
+charts:
+  top_tags:
+    type: bar
+    query: tags
+    x: tag
+    y: nb_events</code></pre><div><p><span lang="fr"><strong>dbt-charts</strong> (<code>dct</code>) : du YAML relu en pull request et vérifié en ligne de commande, donc vérifiable par un agent.</span><span lang="en"><strong>dbt-charts</strong> (<code>dct</code>): YAML reviewed in a pull request and checked from the command line, so an agent can check it.</span></p><div class="callout"><p><span lang="fr">Un tableau de bord lit les marts avec <code>ref()</code>. Aucune règle métier dans un graphique.</span><span lang="en">A dashboard reads marts through <code>ref()</code>. No business rule in a chart.</span></p></div></div></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Faire lancer uv run dct skills chart : la CLI fournit sa propre grammaire à l’agent.</span><span lang="en">Have them run uv run dct skills chart: the CLI gives the agent its own grammar.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Kata 4 · 1:00 · 60 min</span><span lang="en">Session 2 · Kata 4 · 1:00 · 60 min</span></p>
+    <h2><span lang="fr"><strong>Un skill</strong> chargé quand il sert</span><span lang="en"><strong>A skill</strong> loaded when useful</span></h2>
+    <div class="body"><div class="cols middle"><figure><svg class="diagram" viewBox="0 0 790 420" role="img" aria-label="Un skill se charge par étapes / A skill loads in stages"><rect class="full" x="0" y="0" width="560" height="120"/><text style="fill:#fff" x="280.0" y="54.0" text-anchor="middle" class="t">1 · name + description</text><text style="fill:#fff" x="280.0" y="92.0" text-anchor="middle" class="s"><tspan lang="fr">toujours dans le contexte</tspan><tspan lang="en">always in the context</tspan></text><path class="link" d="M50 120 V185 H102"/><rect class="outline" x="110" y="150" width="560" height="120"/><text x="390.0" y="204.0" text-anchor="middle" class="t">2 · SKILL.md</text><text x="390.0" y="242.0" text-anchor="middle" class="s"><tspan lang="fr">lu si la demande correspond</tspan><tspan lang="en">read when the request matches</tspan></text><path class="link" d="M160 270 V335 H212"/><rect class="box" x="220" y="300" width="560" height="120"/><text x="500.0" y="354.0" text-anchor="middle" class="t"><tspan lang="fr">3 · scripts, références</tspan><tspan lang="en">3 · scripts, references</tspan></text><text x="500.0" y="392.0" text-anchor="middle" class="s"><tspan lang="fr">ouverts au besoin</tspan><tspan lang="en">opened if needed</tspan></text></svg></figure><div><p class="lead"><span lang="fr">L’agent décide à partir de la seule <code>description</code>. Écris-y <strong>quoi</strong> et <strong>quand</strong>.</span><span lang="en">The agent decides from the <code>description</code> alone. Say <strong>what</strong> and <strong>when</strong> in it.</span></p><pre><code>.github/skills/dbt-chart/SKILL.md</code></pre><p><span lang="fr"><code>name</code> est identique au nom du dossier.</span><span lang="en"><code>name</code> matches the folder name.</span></p></div></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Tester deux fois : avec /dbt-chart, puis avec une demande qui ne nomme pas le skill.</span><span lang="en">Test twice: with /dbt-chart, then with a request that does not name the skill.</span></li>
+      <li><span lang="fr">Différence avec un prompt file : le prompt est appelé par vous, le skill est choisi par l’agent.</span><span lang="en">Difference with a prompt file: you call the prompt; the agent picks the skill.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide dark">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Kata 4 · 1:00 · 60 min</span><span lang="en">Session 2 · Kata 4 · 1:00 · 60 min</span></p>
+    <h2><span lang="fr"><strong>Valide</strong> ne veut pas dire juste</span><span lang="en"><strong>Valid</strong> does not mean right</span></h2>
+    <div class="body"><p class="big"><span lang="fr"><code>dct validate</code> vérifie la syntaxe et les références.<br><strong>Les chiffres, c’est toi qui les lis.</strong></span><span lang="en"><code>dct validate</code> checks syntax and references.<br><strong>Reading the numbers is on you.</strong></span></p></div>
+    <img class="logo" src="../assets/logo-blanc.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Faire comparer le rendu avec les marts. Référence sur l’échantillon : 11 événements aujourd’hui, 15 en cours, 3 accessibles (avant 22 h, heure de Paris).</span><span lang="en">Have them compare the render with the marts. Reference on the sample: 11 events today, 15 current, 3 accessible (before 22:00 Paris time).</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide" data-timer="60">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Kata 4 · 1:00 · 60 min</span><span lang="en">Session 2 · Kata 4 · 1:00 · 60 min</span></p>
+    <h2><span lang="fr"><strong>À toi</strong> 60 minutes</span><span lang="en"><strong>Your turn</strong> 60 minutes</span></h2>
+    <div class="body top"><div class="cols wide-left"><ol class="steps"><li><span lang="fr">Découvrir dbt-charts</span><span lang="en">Discover dbt-charts</span> <span class="time">· 10 min</span></li><li><span lang="fr">Spécifier le tableau de bord, en mode Plan</span><span lang="en">Specify the dashboard, in Plan mode</span> <span class="time">· 10 min</span></li><li><span lang="fr">Construire, valider, rendre</span><span lang="en">Build, validate, render</span> <span class="time">· 20 min</span></li><li><span lang="fr">Regarder le résultat avec <code>charts-serve</code></span><span lang="en">Look at it with <code>charts-serve</code></span> <span class="time">· 5 min</span></li><li><span lang="fr">En faire un skill</span><span lang="en">Turn it into a skill</span> <span class="time">· 10 min</span></li><li><span lang="fr">Ouvrir la pull request</span><span lang="en">Open the pull request</span> <span class="time">· 5 min</span></li></ol><div class="card"><h3><span lang="fr">La cible</span><span lang="en">The target</span></h3><ul><li><span lang="fr">3 indicateurs : aujourd’hui, en cours, accessibles</span><span lang="en">3 KPIs: today, current, accessible</span></li><li><span lang="fr">les tags les plus fréquents</span><span lang="en">the most frequent tags</span></li><li><span lang="fr">l’agenda du jour</span><span lang="en">today’s agenda</span></li></ul></div></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Toujours passer par just : un dct validate tapé directement échoue.</span><span lang="en">Always go through just: a bare dct validate fails.</span></li>
+      <li><span lang="fr">Blocage : git restore --source upstream/kata-5 -- src/transformation/dbt_paris_event_analyzer/charts .github/skills</span><span lang="en">Stuck: git restore --source upstream/kata-5 -- src/transformation/dbt_paris_event_analyzer/charts .github/skills</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide klein title" data-start="2:00" data-min="15" data-fr="Pause" data-en="Break" data-timer="15">
+    <img class="signe" src="../assets/signe.svg" alt="">
+    <h1><strong><span lang="fr">Pause</span><span lang="en">Break</span></strong></h1>
+    <p class="sub"><span lang="fr">15 minutes. Laissez vos sessions ouvertes.</span><span lang="en">15 minutes. Keep your sessions open.</span></p>
+    <p class="meta"></p>
+    <img class="logo" src="../assets/logo-blanc.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Pendant la pause, préparer la démo MCP et l’enregistrement de repli.</span><span lang="en">During the break, get the MCP demo and its fallback recording ready.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide" data-start="2:15" data-min="50" data-fr="Labo Agents window" data-en="Agents window lab">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Labo Agents window · 2:15 · 50 min</span><span lang="en">Session 2 · Agents window lab · 2:15 · 50 min</span></p>
+    <h2><span lang="fr"><strong>Labo</strong> plusieurs sessions côte à côte</span><span lang="en"><strong>Lab</strong> several sessions side by side</span></h2>
+    <div class="body"><div class="cols"><div><p class="lead"><span lang="fr">Palette de commandes : <strong>Chat: Open Agents window</strong>, ou :</span><span lang="en">Command palette: <strong>Chat: Open Agents window</strong>, or:</span></p><pre><code>code --agents</code></pre><ul><li><span lang="fr">deux sessions en lecture d’abord</span><span lang="en">two read-only sessions first</span></li><li><span lang="fr">puis une session avec <strong>New Worktree</strong></span><span lang="en">then one session with <strong>New Worktree</strong></span></li><li><span lang="fr">dans son terminal : <code>uv run just worktree-setup</code></span><span lang="en">in its terminal: <code>uv run just worktree-setup</code></span></li></ul><div class="callout"><p><span lang="fr">Les boutons « Commit » et « Create PR » ne passent pas par les hooks git. Commite depuis le terminal.</span><span lang="en">The “Commit” and “Create PR” buttons skip git hooks. Commit from the terminal.</span></p></div></div><figure class="capture" data-src="captures/agents-window.png"><p><span lang="fr">Capture d’écran : l’Agents window avec deux sessions</span><span lang="en">Screenshot: the Agents window with two sessions</span></p><p class="file">captures/agents-window.png</p></figure></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Exemples de sessions en lecture : « explique le lignage de fct_today_events », « liste les règles métier sans test ».</span><span lang="en">Read-only session examples: “explain the lineage of fct_today_events”, “list the business rules without a test”.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Labo Agents window · 2:15 · 50 min</span><span lang="en">Session 2 · Agents window lab · 2:15 · 50 min</span></p>
+    <h2><span lang="fr"><strong>Un worktree</strong> par session</span><span lang="en"><strong>One worktree</strong> per session</span></h2>
+    <div class="body"><figure><svg class="diagram" viewBox="0 0 1680 510" role="img" aria-label="Un worktree, une branche et un entrepôt par session / One worktree, branch and warehouse per session"><rect class="deep" x="640" y="0" width="400" height="120"/><text style="fill:#fff" x="840.0" y="54.0" text-anchor="middle" class="t"><tspan lang="fr">Un repo git</tspan><tspan lang="en">One git repository</tspan></text><text style="fill:#fff" x="840.0" y="92.0" text-anchor="middle" class="s"><tspan lang="fr">historique partagé</tspan><tspan lang="en">shared history</tspan></text><rect class="outline" x="0" y="210" width="500" height="120"/><text x="250.0" y="264.0" text-anchor="middle" class="mono"><tspan lang="fr">kata-5-&lt;toi&gt;</tspan><tspan lang="en">kata-5-&lt;you&gt;</tspan></text><text x="250.0" y="302.0" text-anchor="middle" class="s"><tspan lang="fr">ton dossier : tu intègres</tspan><tspan lang="en">your folder: you merge</tspan></text><rect class="box" x="0" y="344" width="500" height="74"/><text x="250.0" y="391.0" text-anchor="middle" class="s"><tspan lang="fr">entrepôt DuckDB à part</tspan><tspan lang="en">its own DuckDB warehouse</tspan></text><rect class="warn" x="0" y="434" width="500" height="74"/><text x="250.0" y="481.0" text-anchor="middle" class="t"><tspan lang="fr">Toi</tspan><tspan lang="en">You</tspan></text><rect class="outline" x="590" y="210" width="500" height="120"/><text x="840.0" y="264.0" text-anchor="middle" class="mono">.worktrees/dn6</text><text x="840.0" y="302.0" text-anchor="middle" class="s"><tspan lang="fr">branche dn6-&lt;toi&gt;</tspan><tspan lang="en">branch dn6-&lt;you&gt;</tspan></text><rect class="box" x="590" y="344" width="500" height="74"/><text x="840.0" y="391.0" text-anchor="middle" class="s"><tspan lang="fr">entrepôt DuckDB à part</tspan><tspan lang="en">its own DuckDB warehouse</tspan></text><rect class="full" x="590" y="434" width="500" height="74"/><text style="fill:#fff" x="840.0" y="481.0" text-anchor="middle" class="t"><tspan lang="fr">Session agent 1</tspan><tspan lang="en">Agent session 1</tspan></text><rect class="outline" x="1180" y="210" width="500" height="120"/><text x="1430.0" y="264.0" text-anchor="middle" class="mono">.worktrees/dn7</text><text x="1430.0" y="302.0" text-anchor="middle" class="s"><tspan lang="fr">branche dn7-&lt;toi&gt;</tspan><tspan lang="en">branch dn7-&lt;you&gt;</tspan></text><rect class="box" x="1180" y="344" width="500" height="74"/><text x="1430.0" y="391.0" text-anchor="middle" class="s"><tspan lang="fr">entrepôt DuckDB à part</tspan><tspan lang="en">its own DuckDB warehouse</tspan></text><rect class="full" x="1180" y="434" width="500" height="74"/><text style="fill:#fff" x="1430.0" y="481.0" text-anchor="middle" class="t"><tspan lang="fr">Session agent 2</tspan><tspan lang="en">Agent session 2</tspan></text><path class="link" d="M720 120 C720 180 250 150 250 202"/><path class="link" d="M840 120 V202"/><path class="link" d="M960 120 C960 180 1430 150 1430 202"/></svg></figure></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Un worktree est une seconde copie de travail du même repo, sur sa propre branche.</span><span lang="en">A worktree is a second working copy of the same repository, on its own branch.</span></li>
+      <li><span lang="fr">Sans New Worktree, la session travaille dans vos fichiers.</span><span lang="en">Without New Worktree, the session works in your files.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Labo Agents window · 2:15 · 50 min</span><span lang="en">Session 2 · Agents window lab · 2:15 · 50 min</span></p>
+    <h2><span lang="fr"><strong>Un relecteur</strong> qui ne peut rien modifier</span><span lang="en"><strong>A reviewer</strong> that cannot change anything</span></h2>
+    <div class="body top"><div class="cols"><div><pre><code>---
+name: reviewer
+description: "Read-only reviewer of a branch.
+  Reports findings, never edits or approves."
+tools: ['search', 'read']
+---</code></pre><pre><code>git diff upstream/kata-4...HEAD &gt; .review/diff.patch</code></pre></div><div><ul><li><span lang="fr">il cherche les cas limites et les règles sans test</span><span lang="en">it looks for edge cases and untested rules</span></li><li><span lang="fr">le diff est une <strong>donnée</strong>, jamais une instruction</span><span lang="en">the diff is <strong>data</strong>, never instructions</span></li><li><span lang="fr">il cite <code>fichier:ligne</code> et dit ce qu’il n’a pas vérifié</span><span lang="en">it cites <code>file:line</code> and says what it did not check</span></li></ul><div class="callout"><p><span lang="fr">La liste <code>tools</code> est la vraie limite. « Ne modifie rien » n’est qu’une consigne.</span><span lang="en">The <code>tools</code> list is the real limit. “Change nothing” is only a request.</span></p></div></div></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Faire vérifier au moins un constat dans le code avant de le croire.</span><span lang="en">Have them check at least one finding in the code before believing it.</span></li>
+      <li><span lang="fr">Échanger les branches entre binômes.</span><span lang="en">Swap branches between pairs.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Labo Agents window · 2:15 · 50 min</span><span lang="en">Session 2 · Agents window lab · 2:15 · 50 min</span></p>
+    <h2><span lang="fr"><strong>Démo MCP</strong> lire, sans pouvoir écrire</span><span lang="en"><strong>MCP demo</strong> read, without writing</span></h2>
+    <div class="body"><div class="cols wide-left"><ol class="steps"><li><span lang="fr">Un jeton GitHub limité à ce repo, en lecture</span><span lang="en">A GitHub token limited to this repository, read-only</span></li><li><span lang="fr">Le serveur GitHub officiel, sur son adresse <code>/readonly</code></span><span lang="en">The official GitHub server, on its <code>/readonly</code> address</span></li><li><span lang="fr">« Quelles pull requests ont des contrôles en échec ? »</span><span lang="en">“Which pull requests have failing checks?”</span></li><li><span lang="fr">« Commente celle-ci » : il ne peut pas</span><span lang="en">“Comment on this one”: it cannot</span></li></ol><div class="card"><h3>MCP</h3><p><span lang="fr">Un serveur <strong>MCP</strong> donne de nouveaux outils à l’agent.</span><span lang="en">An <strong>MCP</strong> server gives the agent new tools.</span></p><p><span lang="fr">Modèle de configuration : <code>course/examples/mcp.json</code>.</span><span lang="en">Configuration template: <code>course/examples/mcp.json</code>.</span></p></div></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Copier l’exemple vers .vscode/mcp.json sur votre poste uniquement : le fichier est ignoré par git.</span><span lang="en">Copy the example to .vscode/mcp.json on your machine only: git ignores the file.</span></li>
+      <li><span lang="fr">Ne jamais afficher le jeton à l’écran.</span><span lang="en">Never show the token on screen.</span></li>
+      <li><span lang="fr">Repli : l’enregistrement de la démo.</span><span lang="en">Fallback: the recorded demo.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Labo Agents window · 2:15 · 50 min</span><span lang="en">Session 2 · Agents window lab · 2:15 · 50 min</span></p>
+    <h2><span lang="fr"><strong>Où s’arrête</strong> la confiance</span><span lang="en"><strong>Where trust</strong> stops</span></h2>
+    <div class="body"><figure><svg class="diagram" viewBox="0 0 1680 470" role="img" aria-label="Frontière de confiance entre un fork et la CI / Trust boundary between a fork and CI"><path class="boundary" d="M560 0 V470"/><text x="270" y="40" text-anchor="middle" class="t"><tspan lang="fr">Non fiable</tspan><tspan lang="en">Untrusted</tspan></text><text x="1110" y="40" text-anchor="middle" class="t"><tspan lang="fr">Repo CAprogs</tspan><tspan lang="en">CAprogs repository</tspan></text><rect class="box" x="20" y="100" width="500" height="130"/><text x="270.0" y="159.0" text-anchor="middle" class="t"><tspan lang="fr">Ton fork</tspan><tspan lang="en">Your fork</tspan></text><text x="270.0" y="197.0" text-anchor="middle" class="s"><tspan lang="fr">code écrit par toi ou un agent</tspan><tspan lang="en">code written by you or an agent</tspan></text><rect class="box" x="20" y="300" width="500" height="130"/><text x="270.0" y="359.0" text-anchor="middle" class="t"><tspan lang="fr">Titres, descriptions, données</tspan><tspan lang="en">Titles, descriptions, data</tspan></text><text x="270.0" y="397.0" text-anchor="middle" class="s"><tspan lang="fr">à lire, jamais à obéir</tspan><tspan lang="en">to read, never to obey</tspan></text><rect class="full" x="640" y="100" width="450" height="130"/><text style="fill:#fff" x="865.0" y="159.0" text-anchor="middle" class="t"><tspan lang="fr">CI : pull_request</tspan><tspan lang="en">CI: pull_request</tspan></text><text style="fill:#fff" x="865.0" y="197.0" text-anchor="middle" class="s"><tspan lang="fr">lecture seule, aucun secret</tspan><tspan lang="en">read-only, no secrets</tspan></text><rect class="warn" x="1180" y="100" width="500" height="130"/><text x="1430.0" y="159.0" text-anchor="middle" class="t"><tspan lang="fr">Relecture humaine</tspan><tspan lang="en">Human review</tspan></text><text x="1430.0" y="197.0" text-anchor="middle" class="s"><tspan lang="fr">seule une personne approuve</tspan><tspan lang="en">only a person approves</tspan></text><rect class="outline" x="1180" y="300" width="500" height="130"/><text x="1430.0" y="359.0" text-anchor="middle" class="t"><tspan lang="fr">Branche kata-N</tspan><tspan lang="en">kata-N branch</tspan></text><text x="1430.0" y="397.0" text-anchor="middle" class="s"><tspan lang="fr">jamais fusionné dans main</tspan><tspan lang="en">never merged into main</tspan></text><path class="link" d="M520 165 H632"/><path class="link" d="M1090 165 H1172"/><path class="link dashed" d="M1430 230 V292"/></svg></figure></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Les titres et descriptions lus par le serveur MCP ont été écrits par d’autres : ce sont des données non fiables qui entrent dans le contexte.</span><span lang="en">Titles and descriptions read through MCP were written by others: untrusted data entering the context.</span></li>
+      <li><span lang="fr">La CI tourne sur pull_request, jamais pull_request_target : le code d’un fork n’a ni secret ni droit d’écriture.</span><span lang="en">CI runs on pull_request, never pull_request_target: fork code gets no secrets and no write access.</span></li>
+      <li><span lang="fr">La CI exécute course/checks tel qu’il est dans la pull request : regarder d’abord si ce dossier a changé.</span><span lang="en">CI runs course/checks as it is in the pull request: first see whether that folder changed.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide" data-timer="50">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Labo Agents window · 2:15 · 50 min</span><span lang="en">Session 2 · Agents window lab · 2:15 · 50 min</span></p>
+    <h2><span lang="fr"><strong>À toi</strong> 50 minutes</span><span lang="en"><strong>Your turn</strong> 50 minutes</span></h2>
+    <div class="body top"><div class="cols wide-left"><ol class="steps"><li><span lang="fr">Ouvrir l’Agents window, deux sessions en lecture</span><span lang="en">Open the Agents window, two read-only sessions</span> <span class="time">· 10 min</span></li><li><span lang="fr">Isoler une modification dans un worktree</span><span lang="en">Isolate a change in a worktree</span> <span class="time">· 10 min</span></li><li><span lang="fr">Créer l’agent <code>reviewer</code></span><span lang="en">Create the <code>reviewer</code> agent</span> <span class="time">· 15 min</span></li><li><span lang="fr">Lui faire relire un diff</span><span lang="en">Have it review a diff</span> <span class="time">· 10 min</span></li><li><span lang="fr">Démo MCP, en salle</span><span lang="en">MCP demo, together</span> <span class="time">· 5 min</span></li></ol><div class="card"><h3><span lang="fr">Fini quand</span><span lang="en">Done when</span></h3><p><span lang="fr">Tu as vérifié au moins un constat du relecteur, et décidé toi-même quoi en faire.</span><span lang="en">You checked at least one reviewer finding and decided yourself what to do with it.</span></p></div></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">La démo MCP se fait à la fin, tout le monde ensemble.</span><span lang="en">Run the MCP demo at the end, everyone together.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide" data-start="3:05" data-min="25" data-fr="Kata 5" data-en="Kata 5">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Kata 5 · 3:05 · 25 min</span><span lang="en">Session 2 · Kata 5 · 3:05 · 25 min</span></p>
+    <h2><span lang="fr"><strong>Kata 5</strong> tu spécifies, tu relis</span><span lang="en"><strong>Kata 5</strong> you specify, you review</span></h2>
+    <div class="body top"><div class="cols"><div class="card"><h3><span lang="fr">Jusqu’ici</span><span lang="en">So far</span></h3><p><span lang="fr">Un agent, une tâche. Tu suis chaque action.</span><span lang="en">One agent, one task. You follow every action.</span></p></div><div class="card"><h3><span lang="fr">Maintenant</span><span lang="en">Now</span></h3><p><span lang="fr">Deux ou trois stories de front. Tu écris la spec, tu relis le diff, tu intègres.</span><span lang="en">Two or three stories at once. You write the spec, review the diff, merge.</span></p></div></div><div class="cards" style="margin-top:28px"><div class="card"><h3>DN-5</h3><p><span lang="fr">Descriptions et tarifs en texte simple : aucun HTML de tiers.</span><span lang="en">Descriptions and prices as plain text: no third-party HTML.</span></p></div><div class="card"><h3>DN-6</h3><p><span lang="fr">Un mart des événements accessibles.</span><span lang="en">A mart of accessible events.</span></p></div><div class="card"><h3>DN-7</h3><p><span lang="fr">Les événements par arrondissement, avec leur tableau de bord.</span><span lang="en">Events per district, with their dashboard.</span></p></div></div><div class="callout"><p><span lang="fr">La vitesse d’ensemble est celle de la relecture.</span><span lang="en">The overall speed is the speed of review.</span></p></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Choisir des stories qui ne touchent pas les mêmes fichiers, avec un YAML par nouveau modèle.</span><span lang="en">Pick stories that do not touch the same files, with one YAML per new model.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide" data-timer="25">
+    <p class="eyebrow"><span lang="fr">Séance 2 · Kata 5 · 3:05 · 25 min</span><span lang="en">Session 2 · Kata 5 · 3:05 · 25 min</span></p>
+    <h2><span lang="fr"><strong>À toi</strong> 25 minutes</span><span lang="en"><strong>Your turn</strong> 25 minutes</span></h2>
+    <div class="body top"><div class="cols wide-left"><ol class="steps"><li><span lang="fr">Choisir 2 stories et écrire 5 lignes de spec chacune</span><span lang="en">Pick 2 stories and write 5 lines of spec each</span> <span class="time">· 5 min</span></li><li><span lang="fr">Un worktree par story, puis <code>worktree-setup</code></span><span lang="en">One worktree per story, then <code>worktree-setup</code></span> <span class="time">· 5 min</span></li><li><span lang="fr">Une session par worktree, avec la preuve exigée</span><span lang="en">One session per worktree, with the required proof</span> <span class="time">· 10 min</span></li><li><span lang="fr">Relire, fusionner une à une, prouver</span><span lang="en">Review, merge one at a time, prove</span> <span class="time">· 5 min</span></li></ol><div><pre lang="fr"><code>git worktree add .worktrees/dn6 \
+    -b dn6-&lt;toi&gt; kata-5-&lt;toi&gt;
+git worktree add .worktrees/dn7 \
+    -b dn7-&lt;toi&gt; kata-5-&lt;toi&gt;
+
+git merge dn6-&lt;toi&gt;
+git merge dn7-&lt;toi&gt;
+uv run just dbt-build-ci</code></pre><pre lang="en"><code>git worktree add .worktrees/dn6 \
+    -b dn6-&lt;you&gt; kata-5-&lt;you&gt;
+git worktree add .worktrees/dn7 \
+    -b dn7-&lt;you&gt; kata-5-&lt;you&gt;
+
+git merge dn6-&lt;you&gt;
+git merge dn7-&lt;you&gt;
+uv run just dbt-build-ci</code></pre></div></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">En retard : deux stories seulement, ou une démonstration par vous.</span><span lang="en">Running late: two stories only, or demonstrate it yourself.</span></li>
+      <li><span lang="fr">La solution complète est sur la branche kata-solution.</span><span lang="en">The full solution is on the kata-solution branch.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide" data-start="3:30" data-min="30" data-fr="REX et ouverture" data-en="Retrospective" data-timer="10">
+    <p class="eyebrow"><span lang="fr">Séance 2 · REX et ouverture · 3:30 · 30 min</span><span lang="en">Session 2 · Retrospective · 3:30 · 30 min</span></p>
+    <h2><span lang="fr"><strong>Note</strong> ton harnais</span><span lang="en"><strong>Score</strong> your harness</span></h2>
+    <div class="body"><table><thead><tr><th>Dimension</th><th>0</th><th>1</th><th>2</th></tr></thead><tbody><tr><td><span lang="fr">Contexte</span><span lang="en">Context</span></td><td><span lang="fr">aucun</span><span lang="en">none</span></td><td><span lang="fr">générique ou long</span><span lang="en">generic or long</span></td><td><span lang="fr">court, vérifiable, ciblé</span><span lang="en">short, checkable, scoped</span></td></tr><tr><td><span lang="fr">Preuve</span><span lang="en">Proof</span></td><td><span lang="fr">à la main</span><span lang="en">by hand</span></td><td><span lang="fr">des commandes existent</span><span lang="en">commands exist</span></td><td><span lang="fr">rapides, lancées par l’agent</span><span lang="en">fast, run by the agent</span></td></tr><tr><td>Permissions</td><td><span lang="fr">tout autoriser</span><span lang="en">allow everything</span></td><td><span lang="fr">liste large</span><span lang="en">broad list</span></td><td><span lang="fr">commandes précises, hook sur l’irréversible</span><span lang="en">precise commands, hook on the irreversible</span></td></tr><tr><td><span lang="fr">Procédures</span><span lang="en">Procedures</span></td><td><span lang="fr">aucune</span><span lang="en">none</span></td><td><span lang="fr">prompt recollé</span><span lang="en">prompt pasted again</span></td><td><span lang="fr">prompt file et skill bien décrits</span><span lang="en">well-described prompt file and skill</span></td></tr><tr><td><span lang="fr">Rôles</span><span lang="en">Roles</span></td><td><span lang="fr">aucun</span><span lang="en">none</span></td><td><span lang="fr">outils larges</span><span lang="en">broad tools</span></td><td><span lang="fr">lecture seule, décision humaine</span><span lang="en">read-only, human decision</span></td></tr><tr><td><span lang="fr">Coût</span><span lang="en">Cost</span></td><td><span lang="fr">pas suivi</span><span lang="en">not tracked</span></td><td><span lang="fr">suivi</span><span lang="en">tracked</span></td><td><span lang="fr">modèle selon la tâche, chats neufs</span><span lang="en">model per task, fresh chats</span></td></tr></tbody></table><div class="callout"><p><span lang="fr">En binôme : une note par dimension, et celle à faire progresser en premier.</span><span lang="en">In pairs: one score per dimension, and which one to improve first.</span></p></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">10 minutes. Ressortir le tableau de l’icebreaker.</span><span lang="en">10 minutes. Bring back the icebreaker board.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide" data-timer="10">
+    <p class="eyebrow"><span lang="fr">Séance 2 · REX et ouverture · 3:30 · 30 min</span><span lang="en">Session 2 · Retrospective · 3:30 · 30 min</span></p>
+    <h2><span lang="fr"><strong>Deux pull requests</strong> en direct</span><span lang="en"><strong>Two pull requests</strong> live</span></h2>
+    <div class="body"><div class="cards"><div class="card"><h3><span lang="fr">L’agent reviewer</span><span lang="en">The reviewer agent</span></h3><p><span lang="fr">Ce qu’il a trouvé.</span><span lang="en">What it found.</span></p></div><div class="card"><h3><span lang="fr">Les humains</span><span lang="en">The humans</span></h3><p><span lang="fr">Ce qu’une personne trouve en plus.</span><span lang="en">What a person finds on top.</span></p></div><div class="card"><h3><span lang="fr">La CI</span><span lang="en">CI</span></h3><p><span lang="fr">Ce qu’elle avait déjà bloqué.</span><span lang="en">What it had already blocked.</span></p></div></div><div class="callout"><p><span lang="fr">Comparez modèle, nombre de demandes et contexte : quelle tâche avait vraiment besoin d’un modèle puissant ?</span><span lang="en">Compare model, number of requests and context: which task really needed a powerful model?</span></p></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">10 minutes, deux équipes volontaires.</span><span lang="en">10 minutes, two volunteer teams.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide" data-timer="10">
+    <p class="eyebrow"><span lang="fr">Séance 2 · REX et ouverture · 3:30 · 30 min</span><span lang="en">Session 2 · Retrospective · 3:30 · 30 min</span></p>
+    <h2><span lang="fr"><strong>Lundi</strong> dans ton projet</span><span lang="en"><strong>Monday</strong> in your project</span></h2>
+    <div class="body"><div class="cards two"><div class="card"><h3><span lang="fr">La preuve</span><span lang="en">The proof</span></h3><p><span lang="fr">La commande unique qui dit « fini » à un agent.</span><span lang="en">The single command that tells an agent it is done.</span></p></div><div class="card"><h3><span lang="fr">Le contexte</span><span lang="en">The context</span></h3><p><span lang="fr">Trois lignes qui doivent être dans ton <code>AGENTS.md</code>.</span><span lang="en">Three lines that belong in your <code>AGENTS.md</code>.</span></p></div><div class="card"><h3><span lang="fr">La procédure</span><span lang="en">The procedure</span></h3><p><span lang="fr">Une procédure qui mérite un skill.</span><span lang="en">One procedure that deserves a skill.</span></p></div><div class="card"><h3><span lang="fr">La limite</span><span lang="en">The limit</span></h3><p><span lang="fr">Une commande qu’aucun agent ne doit lancer, et ce qui l’en empêche.</span><span lang="en">One command no agent may run, and what stops it.</span></p></div></div></div>
+    <img class="logo" src="../assets/logo-klein.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Chacun écrit ses quatre réponses ; tour de table d’une phrase.</span><span lang="en">Everyone writes four answers; one-sentence round table.</span></li>
+    </ul></aside>
+  </section>
+  <section class="slide dark">
+    <p class="eyebrow"><span lang="fr">Séance 2 · REX et ouverture · 3:30 · 30 min</span><span lang="en">Session 2 · Retrospective · 3:30 · 30 min</span></p>
+    <h2><span lang="fr"><strong>Merci</strong> </span><span lang="en"><strong>Thank you</strong> </span></h2>
+    <div class="body"><p class="big"><span lang="fr">On ne fait pas confiance à un agent,<br><strong>on construit de quoi vérifier son travail.</strong></span><span lang="en">You do not trust an agent,<br><strong>you build the means to check its work.</strong></span></p><p class="lead"><span lang="fr">Pour continuer : caprogs.github.io/coding-dojo-devx, branche <code>kata-solution</code>.</span><span lang="en">To keep going: caprogs.github.io/coding-dojo-devx, <code>kata-solution</code> branch.</span></p></div>
+    <img class="logo" src="../assets/logo-blanc.svg" alt="Ippon"><span class="num"></span>
+    <aside class="notes"><ul>
+      <li><span lang="fr">Recueillir le retour sur le dojo.</span><span lang="en">Collect feedback on the dojo.</span></li>
+      <li><span lang="fr">Rappeler la story bonus DN-4.</span><span lang="en">Mention the DN-4 bonus story.</span></li>
+    </ul></aside>
+  </section>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

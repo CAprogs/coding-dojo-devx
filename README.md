@@ -4,28 +4,44 @@
 
 ![GitHub](https://img.shields.io/github/license/CAprogs/coding-dojo-devx)
 
+**Coding Dojo DevX**: two 4-hour sessions on agentic software engineering with GitHub Copilot, dbt and DuckDB.
+
+### [Open the course website](https://caprogs.github.io/coding-dojo-devx/) (French and English)
+
 </div>
 
+## The dojo
+
+| Session | Blocks |
+| :--- | :--- |
+| 1. Foundations, agentic building blocks, modelling | Icebreaker, PDD, setup, Kata 1 (staging in Agent mode), Kata 2 (marts with PDD), Canvas workshop |
+| 2. Quality, viz, Agents window, retrospective | Kata 3 (tests, hooks, model router), Kata 4 (dbt-charts and skills), Agents window lab, Kata 5 (parallel end-to-end), retrospective |
+
+- Follow it in a room or on your own: progress is kept in your browser and can be exported to a file.
+- Each kata starts from its branch, `kata-1` to `kata-5`. Fork with **all branches**. `kata-solution` holds the complete solution.
+- Facilitators: the [facilitation guide](https://caprogs.github.io/coding-dojo-devx/#/animer) links the two slide decks in `site/deck/`.
+- Offline: `uv run just site` serves the website on <http://localhost:8080>.
+
 > [!NOTE]
-> This repository is the codebase of the **Coding Dojo DevX** course on agentic development with GitHub Copilot.
-> Start with [course/README.md](course/README.md).
->
-> **DataNova** (logo and "Powered by DataNova" badge) is a **fictional** brand created for this training.
+> **DataNova**, the product owner's company in the backlog, is a **fictional** brand created for this training.
 > It does not refer to any real company.
 
-## About
+## About the project
 
-This project showcases the open data published by the City of Paris to analyse cultural, sports and community events.
+The codebase of the dojo analyses the open data published by the City of Paris about cultural, sports and community events.
+Dataset: [Que Faire à Paris](https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/).
 
-More information about the dataset: [Que Faire à Paris](https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/).
+On `main`, ingestion and the raw layer exist. Participants build the rest during the katas.
 
-### Architecture
-
-<img src="images/project-archi.png" alt="Project architecture" width="1200" height="120">
-
-> [!NOTE]
-> The diagram shows the original MinIO object store. Snapshots are now written to a local `datalake/` directory,
-> because MinIO community container images are no longer publicly available.
+```mermaid
+flowchart LR
+    api[Paris Open Data API] -->|just ingest| lake[(datalake/)]
+    sample[Synthetic sample] --> raw
+    lake --> raw[raw]
+    raw --> staging[staging<br/>Kata 1]
+    staging --> marts[intermediate and marts<br/>Kata 2]
+    marts --> board[dbt-charts board<br/>Kata 4]
+```
 
 <details>
     <summary>Why these tools?</summary>
@@ -35,7 +51,7 @@ More information about the dataset: [Que Faire à Paris](https://opendata.paris.
 - **Local datalake**: daily snapshots stored as `datalake/<format>/<YYYY-MM-DD>_data.<format>`.
 - **[dbt](https://docs.getdbt.com/docs/introduction)** (dbt Core 1.x): modular, testable SQL transformations.
 - **[DuckDB](https://duckdb.org/why_duckdb)**: a fast, embedded analytical database.
-- **[Streamlit](https://docs.streamlit.io/)**: quick interactive web apps to explore the data.
+- **dbt-charts** (`dct`): dashboards as YAML files, versioned and validated next to the models.
 </details>
 
 ### About "Que Faire à Paris"
@@ -138,8 +154,10 @@ uv run just preflight
 | dbt unit tests only | `uv run just dbt-unit` |
 | Lint SQL | `uv run just lint-sql` |
 | All quality hooks | `uv run just quality-all` |
-| App on the offline warehouse | `uv run just expose-ci` |
+| Validate the dashboards | `uv run just charts-validate` |
+| Serve the dashboards on the offline warehouse | `uv run just charts-serve` |
 | Full pipeline on today's real data (network) | `uv run just final-workflow` |
+| Serve the course website | `uv run just site` |
 
 dbt targets (`src/transformation/dbt_paris_event_analyzer/profiles/profiles.yml`):
 

@@ -1,14 +1,14 @@
-## Story
+## Kata or story
 
-<!-- DN-x, and the GitHub handles of the pair: driver and navigator -->
+<!-- Kata number or DN-x, and the GitHub handles of the pair: driver and navigator -->
 
-## Harness change
+## What changed for the agent
 
-<!-- Which instructions, settings, skill or agent you added or changed, and why -->
+<!-- Which instructions, prompt file, skill, hook or agent you added or changed, and why -->
 
 ## Evidence
 
-- [ ] Red first: the failing test output before the fix is pasted below (Labs 2 and 3)
+- [ ] Red first: the failing test output before the fix is pasted below (Kata 3)
 - [ ] Green: the commands you ran and their result
 - Model used:
 - Number of requests:
@@ -21,6 +21,7 @@
 
 ## Self-check
 
-- [ ] I read [course/rubrics.md](https://github.com/CAprogs/coding-dojo-devx/blob/main/course/rubrics.md) for this lab
+- [ ] `uv run python course/checks/kata_check.py kata-<N>` passes
+- [ ] I read the diff myself, line by line
 - [ ] No secrets, tokens or `.env` content
 - [ ] The navigator is credited with `Co-authored-by:`

@@ -1,0 +1,75 @@
+{
+  "intro": "Toutes les réponses doivent être justes pour ouvrir l'étape suivante. Autant d'essais que tu veux.",
+  "questions": [
+    {
+      "q": "Dans quel ordre travailles-tu en PDD ?",
+      "options": [
+        "Code, tests, spec",
+        "Spec, plan approuvé, code, preuve",
+        "Plan, code, spec, revue",
+        "Prompt, code, fusion"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "La preuve arrive à la fin, la demande au début.",
+      "explain": "On corrige le plan tant qu'il ne coûte qu'une phrase."
+    },
+    {
+      "q": "Quel est le grain de `fct_today_events` ?",
+      "options": [
+        "Un créneau par ligne",
+        "Un tag par ligne",
+        "Un événement qui a lieu aujourd'hui par ligne",
+        "Un jour par ligne"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Le grain répond à « une ligne par quoi ? ».",
+      "explain": "Un grain clair dit aussi quelle clé tester."
+    },
+    {
+      "q": "Sur l'échantillon, combien de lignes dans `dim_events` ?",
+      "options": [
+        "16",
+        "15",
+        "8",
+        "12"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Un seul événement est terminé.",
+      "explain": "16 événements, moins le gala de l'an passé."
+    },
+    {
+      "q": "À quoi sert le prompt file `new-model` ?",
+      "options": [
+        "À rejouer la même démarche avec `/new-model`",
+        "À remplacer les tests",
+        "À interdire des commandes",
+        "À choisir le modèle à ta place"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "C'est une demande réutilisable.",
+      "explain": "La démarche est versionnée et partagée avec l'équipe."
+    },
+    {
+      "q": "Où vit la règle « un événement terminé n'apparaît plus » ?",
+      "options": [
+        "Dans le staging",
+        "Dans la couche marts",
+        "Dans la requête du graphique",
+        "Dans `AGENTS.md`"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Le staging nettoie, il ne décide pas.",
+      "explain": "Les réponses métier vivent dans les marts, une seule fois."
+    }
+  ]
+}

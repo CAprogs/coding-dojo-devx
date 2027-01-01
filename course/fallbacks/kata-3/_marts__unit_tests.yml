@@ -1,0 +1,37 @@
+unit_tests:
+  - name: dn2_address_is_complete_or_absent
+    description: "DN-2: never show a blank-padded or meaningless address, and hide the map pin with it."
+    model: dim_events
+    given:
+      - input: ref('stg_paris_events__events')
+        rows:
+          - {event_id: complete, address_street: 1 rue A, address_zipcode: "75011", latitude: 48.8, longitude: 2.3}
+          - {event_id: zipcode_only, address_street: null, address_zipcode: "75010", latitude: 48.8, longitude: 2.3}
+          - {event_id: blank_street, address_street: " ", address_zipcode: "75012", latitude: 48.8, longitude: 2.3}
+          - {event_id: no_address, address_street: null, address_zipcode: null, latitude: 48.8, longitude: 2.3}
+      - input: ref('int_event_schedule')
+        rows: []
+    expect:
+      rows:
+        - {event_id: complete, full_address: 1 rue A 75011, latitude: 48.8, longitude: 2.3}
+        - {event_id: zipcode_only, full_address: null, latitude: null, longitude: null}
+        - {event_id: blank_street, full_address: null, latitude: null, longitude: null}
+        - {event_id: no_address, full_address: null, latitude: null, longitude: null}
+
+  - name: dn3_ongoing_events_happen_today
+    description: "DN-3: an event without time slots happens today if today is within its date range."
+    model: dim_events
+    given:
+      - input: ref('stg_paris_events__events')
+        rows:
+          - {event_id: ongoing_expo, date_start: "2000-01-01 00:00:00+00", date_end: "2099-12-31 00:00:00+00"}
+          - {event_id: future_expo, date_start: "2098-01-01 00:00:00+00", date_end: "2099-12-31 00:00:00+00"}
+          - {event_id: scheduled_later, date_start: "2000-01-01 00:00:00+00", date_end: "2099-12-31 00:00:00+00"}
+      - input: ref('int_event_schedule')
+        rows:
+          - {event_id: scheduled_later, has_occurrence_today: false}
+    expect:
+      rows:
+        - {event_id: ongoing_expo, is_happening_today: true}
+        - {event_id: future_expo, is_happening_today: false}
+        - {event_id: scheduled_later, is_happening_today: false}

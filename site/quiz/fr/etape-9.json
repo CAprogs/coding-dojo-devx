@@ -1,0 +1,64 @@
+{
+  "intro": "Toutes les réponses doivent être justes pour ouvrir l'étape suivante. Autant d'essais que tu veux.",
+  "questions": [
+    {
+      "q": "Quelle est la meilleure preuve à donner à un agent ?",
+      "options": [
+        "Une commande rapide, déterministe, qu'il lance lui-même",
+        "Une relecture à la fin de la semaine",
+        "Sa propre confirmation",
+        "Un message d'encouragement"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Il doit pouvoir se corriger seul.",
+      "explain": "La boucle se ferme sans toi, tu relis ensuite."
+    },
+    {
+      "q": "Une commande ne doit jamais être lancée. Qu'est-ce qui l'en empêche ?",
+      "options": [
+        "Une phrase « ne fais jamais ça »",
+        "Des permissions et des identifiants absents",
+        "Un hook qui refuse l'appel",
+        "Un modèle plus récent"
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "hint": "Deux réponses.",
+      "explain": "Plus l'action est irréversible, plus la barrière doit être technique."
+    },
+    {
+      "q": "Qu'est-ce qui réduit le coût sans perdre en qualité ?",
+      "options": [
+        "Un nouveau chat par tâche",
+        "Un modèle adapté à la tâche",
+        "Tout le repo dans chaque demande",
+        "Des instructions courtes et ciblées"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "hint": "Trois réponses : pense au contexte.",
+      "explain": "Le contexte inutile coûte et distrait."
+    },
+    {
+      "q": "Qui décide de fusionner ?",
+      "options": [
+        "L'agent reviewer",
+        "La CI seule",
+        "Une personne",
+        "Le model router"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "La responsabilité ne se délègue pas.",
+      "explain": "Les outils informent la décision ; ils ne la prennent pas."
+    }
+  ]
+}

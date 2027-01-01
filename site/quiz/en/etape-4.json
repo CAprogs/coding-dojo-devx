@@ -1,0 +1,61 @@
+{
+  "intro": "Every answer must be right to open the next step. As many tries as you like.",
+  "questions": [
+    {
+      "q": "Which one is a good business rule?",
+      "options": [
+        "Addresses must be clean",
+        "An address is shown only when street and postal code are present",
+        "Data must be of good quality",
+        "The agent should be careful with addresses"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Can you write the failing test?",
+      "explain": "A testable rule becomes a unit test in Kata 3."
+    },
+    {
+      "q": "Which sample rows are ongoing exhibitions without time slots?",
+      "options": [
+        "`sample-007` and `008`",
+        "`sample-010` to `012`",
+        "`sample-014`",
+        "`sample-001` to `005`"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "They have a date range, no schedule.",
+      "explain": "They happen today, unlike `sample-013` which starts later."
+    },
+    {
+      "q": "What is the workshop deliverable?",
+      "options": [
+        "The canvas extension",
+        "A screenshot",
+        "`docs/business-rules.md`",
+        "A new mart"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "It must be versioned and readable by an agent.",
+      "explain": "The canvas is the tool; the versioned document is the deliverable."
+    },
+    {
+      "q": "Without canvas, what do you do?",
+      "options": [
+        "Skip the workshop",
+        "Write the same document with VS Code Agent mode",
+        "Wait for the update",
+        "Tell the rules to the chat without writing them"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The deliverable does not change.",
+      "explain": "The tool is replaceable, the written record is not."
+    }
+  ]
+}

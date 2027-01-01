@@ -151,9 +151,6 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# mkdocs documentation
-/site
-
 # mypy
 .mypy_cache/
 .dmypy.json
@@ -221,7 +218,7 @@ logs/
 # Generated offline sample (see `just sample`)
 data/sample/*.parquet
 
-# Local review workspace (Lab 4)
+# Local review workspace
 .review/
 
 # Local MCP configuration (may reference tokens)
@@ -230,3 +227,11 @@ data/sample/*.parquet
 # dbt anonymous user id
 .user.yml
 app.log
+
+# dbt-charts local cache and renders
+.dct/
+.dbt_charts/
+renders/
+
+# Git worktrees created during the dojo
+.worktrees/

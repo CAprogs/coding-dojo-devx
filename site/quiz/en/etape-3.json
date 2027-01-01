@@ -1,0 +1,75 @@
+{
+  "intro": "Every answer must be right to open the next step. As many tries as you like.",
+  "questions": [
+    {
+      "q": "In what order do you work with PDD?",
+      "options": [
+        "Code, tests, spec",
+        "Spec, approved plan, code, proof",
+        "Plan, code, spec, review",
+        "Prompt, code, merge"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Proof comes last, the request comes first.",
+      "explain": "You fix the plan while it costs only a sentence."
+    },
+    {
+      "q": "What is the grain of `fct_today_events`?",
+      "options": [
+        "One time slot per row",
+        "One tag per row",
+        "One event happening today per row",
+        "One day per row"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The grain answers \"one row per what?\".",
+      "explain": "A clear grain also says which key to test."
+    },
+    {
+      "q": "On the sample, how many rows in `dim_events`?",
+      "options": [
+        "16",
+        "15",
+        "8",
+        "12"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Only one event has ended.",
+      "explain": "16 events, minus last year's gala."
+    },
+    {
+      "q": "What is the `new-model` prompt file for?",
+      "options": [
+        "To replay the same method with `/new-model`",
+        "To replace the tests",
+        "To forbid commands",
+        "To choose the model for you"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "It is a reusable request.",
+      "explain": "The method is versioned and shared with the team."
+    },
+    {
+      "q": "Where does the rule \"an ended event no longer appears\" live?",
+      "options": [
+        "In staging",
+        "In the marts layer",
+        "In the chart query",
+        "In `AGENTS.md`"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Staging cleans, it does not decide.",
+      "explain": "Business answers live in the marts, once."
+    }
+  ]
+}

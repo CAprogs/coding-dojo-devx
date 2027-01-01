@@ -1,0 +1,103 @@
+{
+  "intro": "Toutes les réponses doivent être justes pour ouvrir l'étape suivante. Autant d'essais que tu veux.",
+  "questions": [
+    {
+      "q": "Pourquoi voir le test échouer avant de corriger ?",
+      "options": [
+        "Pour la forme",
+        "Pour prouver qu'il détecte bien le problème",
+        "Parce que dbt l'exige",
+        "Pour entraîner le modèle"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Un test toujours vert peut ne rien tester.",
+      "explain": "Rouge puis vert : le correctif est la seule différence."
+    },
+    {
+      "q": "DN-2 : un événement a un code postal mais pas de rue. Qu'attend-on ?",
+      "options": [
+        "`full_address = \" 75010\"`",
+        "`full_address = \"75010\"`",
+        "`full_address`, `latitude` et `longitude` vides (NULL)",
+        "L'événement est supprimé"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Une adresse est complète ou absente.",
+      "explain": "Sans adresse, pas de point sur la carte ; l'événement reste listé."
+    },
+    {
+      "q": "Pourquoi des dates en 2000 et 2099 dans les tests unitaires ?",
+      "options": [
+        "Pour que le résultat ne dépende pas du jour",
+        "DuckDB n'accepte que ces années",
+        "Pour accélérer le test",
+        "Pour contourner le fuseau horaire"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Que se passerait-il demain ?",
+      "explain": "Un test stable donne la même réponse dans six mois."
+    },
+    {
+      "q": "Quel événement de hook peut refuser une action ?",
+      "options": [
+        "`preToolUse`",
+        "`postToolUse`",
+        "Les deux",
+        "Aucun"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Il faut agir avant.",
+      "explain": "`postToolUse` ajoute du contexte après coup ; il ne bloque rien."
+    },
+    {
+      "q": "Ton script `preToolUse` plante. Que se passe-t-il ?",
+      "options": [
+        "L'action passe",
+        "Les actions de l'agent sont refusées",
+        "VS Code désinstalle le hook",
+        "Rien, le hook est ignoré"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Le doute profite à la prudence.",
+      "explain": "D'où l'ordre : le script d'abord, testé, puis sa déclaration."
+    },
+    {
+      "q": "Le hook de garde est-il une frontière de sécurité ?",
+      "options": [
+        "Oui, la prod est désormais inaccessible",
+        "Non, il lit du texte et se contourne",
+        "Oui, tant qu'il est en Python",
+        "Oui, grâce au délai maximal"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Une commande peut s'écrire de bien des façons.",
+      "explain": "Les permissions et les identifiants restent la vraie protection."
+    },
+    {
+      "q": "Que fait le model router ?",
+      "options": [
+        "Il choisit un modèle selon la tâche",
+        "Il interroge tous les modèles à la fois",
+        "Il héberge un modèle local",
+        "Il bloque les commandes risquées"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Il a des routes avec une condition `when`.",
+      "explain": "Un petit modèle pour le mécanique, un plus fort pour la conception."
+    }
+  ]
+}

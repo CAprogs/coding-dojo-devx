@@ -1,0 +1,6 @@
+# Boards read the offline warehouse; `just final-workflow` points DCT_WAREHOUSE at the real one.
+# A relative path is resolved from this folder.
+sources:
+  warehouse:
+    type: duckdb
+    path: "{{ env_var('DCT_WAREHOUSE', '../../../warehouse/ci.duckdb') }}"

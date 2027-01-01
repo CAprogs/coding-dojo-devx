@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coding Dojo DevX</title>
+  <meta name="description" content="Coding Dojo DevX: two sessions on agentic software engineering with GitHub Copilot, dbt and DuckDB.">
+  <link rel="icon" href="assets/signe.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/ippon-brand.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-skip data-i18n="skip"></a>
+  <div id="announce" class="sr-only" aria-live="polite"></div>
+
+  <header class="header">
+    <a class="brand" href="#/">
+      <img src="assets/logo-klein.svg" alt="Ippon" width="120">
+      <span class="name">Coding Dojo <span class="light">DevX</span></span>
+    </a>
+    <button class="button outline menu-button" id="menu-button" aria-expanded="false" aria-controls="nav" data-i18n="nav.menu"></button>
+    <div class="global-progress">
+      <span id="progress-text"></span>
+      <div class="gauge" role="progressbar" data-i18n-aria-label="progress.label" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="gauge"><span></span></div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" lang="fr" aria-pressed="false" title="Français">FR</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+    </div>
+    <button type="button" class="button outline" id="focus-button" aria-pressed="false" data-i18n="focus.enter"></button>
+    <button type="button" class="button outline" id="settings-button" aria-haspopup="dialog" data-i18n="settings.button"></button>
+    <p class="profile-badge" id="profile-badge" hidden>
+      <span><span data-i18n="profile.label"></span> <strong id="profile-name-shown"></strong></span>
+      <button type="button" id="profile-change" class="link-button" data-i18n="profile.change"></button>
+    </p>
+  </header>
+
+  <div class="layout">
+    <nav class="nav" id="nav" data-i18n-aria-label="nav.label"></nav>
+    <main id="main-content" tabindex="-1"><p>…</p></main>
+  </div>
+
+  <footer class="footer">
+    <p data-i18n="footer.saved"></p>
+    <button type="button" class="link-button" id="export-button" data-i18n="backup.export"></button>
+    <button type="button" class="link-button" id="import-button" data-i18n="backup.import"></button>
+    <input type="file" id="import-file" accept=".json,application/json" hidden>
+    <button type="button" class="link-button" id="reset-button" data-i18n="footer.reset"></button>
+  </footer>
+
+  <noscript><p style="padding:24px">Ce site a besoin de JavaScript. / This site needs JavaScript.</p></noscript>
+
+  <dialog id="profile-dialog" class="profile-dialog" aria-labelledby="profile-title">
+    <form id="profile-form" novalidate>
+      <h2 id="profile-title" data-i18n="profile.title"></h2>
+      <p data-i18n="profile.why"></p>
+      <p class="small" data-i18n="profile.local"></p>
+      <div id="profile-existing-block" hidden>
+        <h3 data-i18n="profile.returning"></h3>
+        <ul id="profile-existing" class="profile-list"></ul>
+      </div>
+      <label for="profile-name" data-i18n="profile.field"></label>
+      <input id="profile-name" name="name" type="text" maxlength="40" autocomplete="given-name" required>
+      <p id="profile-message" class="profile-message" aria-live="polite"></p>
+      <div class="actions">
+        <button type="submit" class="button" data-i18n="profile.submit"></button>
+        <button type="button" id="profile-close" class="button outline" hidden data-i18n="cancel"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" class="profile-dialog settings-dialog" aria-labelledby="settings-title">
+    <h2 id="settings-title" data-i18n="settings.title"></h2>
+    <p data-i18n="settings.intro"></p>
+    <div id="settings-fields"></div>
+    <div class="actions">
+      <button type="button" class="button" id="settings-close" data-i18n="close"></button>
+      <button type="button" class="button outline" id="settings-default" data-i18n="settings.defaults"></button>
+    </div>
+  </dialog>
+
+  <script src="i18n.js"></script>
+  <script src="profil.js"></script>
+  <script src="reglages.js"></script>
+  <script src="sauvegarde.js"></script>
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

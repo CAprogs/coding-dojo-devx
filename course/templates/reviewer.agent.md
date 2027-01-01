@@ -2,7 +2,7 @@
 name: reviewer
 description: "<What it reviews, from which input, and what it never does.>"
 tools: ['search', 'read']
-model: ['<a light model> (copilot)', 'Auto (copilot)']
+model: ['Auto (copilot)']
 ---
 
 # Role
@@ -15,8 +15,8 @@ model: ['<a light model> (copilot)', 'Auto (copilot)']
 
 # What to check
 
-<!-- The review criteria, from course/rubrics.md. -->
+<!-- Your review criteria. -->
 
 # Output
 
-<!-- The exact format: summary, blocking, non-blocking, rubric. -->
+<!-- The exact format: summary, blocking, non-blocking, not checked. -->

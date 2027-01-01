@@ -1,0 +1,75 @@
+{
+  "intro": "Toutes les réponses doivent être justes pour ouvrir l'étape suivante. Autant d'essais que tu veux.",
+  "questions": [
+    {
+      "q": "Comment une requête de tableau de bord lit-elle les données ?",
+      "options": [
+        "`read_parquet(...)`",
+        "`{{ ref('<mart>') }}`",
+        "`SELECT * FROM raw.raw_events`",
+        "Par un export CSV"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Comme un modèle dbt.",
+      "explain": "`ref()` sur un mart garde le lignage et la règle au bon endroit."
+    },
+    {
+      "q": "Que prouve `charts-validate` ?",
+      "options": [
+        "Que les chiffres sont justes",
+        "Que la syntaxe et les références sont valides",
+        "Que le tableau de bord est beau",
+        "Que les tests dbt passent"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Il ne connaît pas ta question métier.",
+      "explain": "Pour les chiffres, lis les lignes de `charts-render`."
+    },
+    {
+      "q": "Quand l'agent charge-t-il un skill ?",
+      "options": [
+        "À chaque demande, en entier",
+        "Quand sa `description` correspond, ou avec `/nom`",
+        "Seulement en CI",
+        "Au démarrage de VS Code"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "C'est ce qui le distingue d'`AGENTS.md`.",
+      "explain": "D'où le soin mis à la `description`."
+    },
+    {
+      "q": "Le dossier est `.github/skills/dbt-chart/`. Quel `name` mettre ?",
+      "options": [
+        "`chart`",
+        "`dbt-chart`",
+        "`SKILL`",
+        "Peu importe"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Le dossier et le nom vont ensemble.",
+      "explain": "`name` doit correspondre au dossier."
+    },
+    {
+      "q": "Une nouvelle règle : « masquer les événements payants ». Où l'écrire ?",
+      "options": [
+        "Dans la requête du graphique",
+        "Dans un modèle dbt, avec son test unitaire",
+        "Dans le skill",
+        "Dans le YAML de mise en page"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Un tableau de bord branche des colonnes.",
+      "explain": "Une règle dans un graphique n'est ni testée ni réutilisée."
+    }
+  ]
+}

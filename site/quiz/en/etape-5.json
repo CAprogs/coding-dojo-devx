@@ -1,0 +1,103 @@
+{
+  "intro": "Every answer must be right to open the next step. As many tries as you like.",
+  "questions": [
+    {
+      "q": "Why watch the test fail before fixing?",
+      "options": [
+        "For the form",
+        "To prove it does detect the problem",
+        "Because dbt requires it",
+        "To train the model"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "An always green test may test nothing.",
+      "explain": "Red then green: the fix is the only difference."
+    },
+    {
+      "q": "DN-2: an event has a postal code but no street. What is expected?",
+      "options": [
+        "`full_address = \" 75010\"`",
+        "`full_address = \"75010\"`",
+        "`full_address`, `latitude` and `longitude` empty (NULL)",
+        "The event is removed"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "An address is complete or absent.",
+      "explain": "No address, no map pin; the event stays listed."
+    },
+    {
+      "q": "Why dates in 2000 and 2099 in the unit tests?",
+      "options": [
+        "So the result does not depend on the day",
+        "DuckDB only accepts these years",
+        "To speed up the test",
+        "To bypass the time zone"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "What would happen tomorrow?",
+      "explain": "A stable test gives the same answer in six months."
+    },
+    {
+      "q": "Which hook event can deny an action?",
+      "options": [
+        "`preToolUse`",
+        "`postToolUse`",
+        "Both",
+        "None"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "You have to act before.",
+      "explain": "`postToolUse` adds context afterwards; it blocks nothing."
+    },
+    {
+      "q": "Your `preToolUse` script crashes. What happens?",
+      "options": [
+        "The action goes through",
+        "The agent's actions are denied",
+        "VS Code uninstalls the hook",
+        "Nothing, the hook is ignored"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "When in doubt, the safe side wins.",
+      "explain": "Hence the order: script first, tested, then declared."
+    },
+    {
+      "q": "Is the guard hook a security boundary?",
+      "options": [
+        "Yes, prod is now out of reach",
+        "No, it reads text and can be bypassed",
+        "Yes, as long as it is in Python",
+        "Yes, thanks to the timeout"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "A command can be written in many ways.",
+      "explain": "Permissions and credentials remain the real protection."
+    },
+    {
+      "q": "What does the model router do?",
+      "options": [
+        "It picks a model according to the task",
+        "It queries all models at once",
+        "It hosts a local model",
+        "It blocks risky commands"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "It has routes with a `when` condition.",
+      "explain": "A light model for mechanical work, a stronger one for design."
+    }
+  ]
+}

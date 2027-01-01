@@ -1,0 +1,90 @@
+{
+  "intro": "Every answer must be right to open the next step. As many tries as you like.",
+  "questions": [
+    {
+      "q": "In the staging model, where does `event_id` come from?",
+      "options": [
+        "From the source column `event_id`",
+        "From the source column `id`",
+        "From a row number",
+        "From the `url`"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The source column `event_id` means something else.",
+      "explain": "The source column `event_id` identifies the template: it becomes `template_id`."
+    },
+    {
+      "q": "Where do the SQL style conventions for dbt models belong?",
+      "options": [
+        "In `README.md`",
+        "In every chat request",
+        "In scoped instructions with `applyTo`",
+        "In `pyproject.toml`"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "They should load only for some files.",
+      "explain": "Context is spent only when the models are touched."
+    },
+    {
+      "q": "Why convert the time slots with `timezone('Europe/London', …)`?",
+      "options": [
+        "The events take place in London",
+        "The source offsets are one hour off paris.fr",
+        "DuckDB does not know Europe/Paris",
+        "To get UTC"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "It is knowledge the data does not show.",
+      "explain": "This rule has to be written down: the agent cannot guess it."
+    },
+    {
+      "q": "How many time slots does the sample produce?",
+      "options": [
+        "16",
+        "15",
+        "12",
+        "4"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Some events have two, four have none.",
+      "explain": "15 slots; `sample-010` to `sample-013` have none."
+    },
+    {
+      "q": "What belongs in `AGENTS.md`?",
+      "options": [
+        "The exact commands",
+        "A copy of the `README`",
+        "The definition of done",
+        "The documentation of every column"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "hint": "Short, verifiable, not guessable.",
+      "explain": "Every line costs context on every request."
+    },
+    {
+      "q": "How do you check that your instructions were used?",
+      "options": [
+        "Ask the agent whether it read them",
+        "Look at the references of the answer",
+        "Restart VS Code",
+        "Count the generated lines"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The proof is in the interface, not in the model's word.",
+      "explain": "Loaded files appear in the references."
+    }
+  ]
+}

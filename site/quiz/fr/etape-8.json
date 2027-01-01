@@ -1,0 +1,62 @@
+{
+  "intro": "Toutes les réponses doivent être justes pour ouvrir l'étape suivante. Autant d'essais que tu veux.",
+  "questions": [
+    {
+      "q": "Qu'est-ce qui limite le nombre d'agents en parallèle ?",
+      "options": [
+        "Le nombre de cœurs",
+        "Ta capacité à relire leur travail",
+        "La taille de l'écran",
+        "La version de git"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Rien ne part sans relecture.",
+      "explain": "Paralléliser la génération déplace le travail vers la revue."
+    },
+    {
+      "q": "Que lancer dans un nouveau worktree ?",
+      "options": [
+        "`uv run just worktree-setup`",
+        "`uv run just final-workflow`",
+        "`uv run just ingest`",
+        "`git init`"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Il lui faut ses dépendances et son entrepôt.",
+      "explain": "Chaque worktree construit son propre entrepôt hors ligne."
+    },
+    {
+      "q": "Comment limiter les conflits à la fusion ?",
+      "options": [
+        "Choisir des stories qui touchent des fichiers différents",
+        "Un YAML par nouveau modèle",
+        "Tout écrire dans le même fichier",
+        "Fusionner sans relire"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "hint": "Deux réponses.",
+      "explain": "Le découpage des tâches se prépare avant de lancer les agents."
+    },
+    {
+      "q": "Quand le travail est-il prouvé ?",
+      "options": [
+        "Quand chaque session dit avoir fini",
+        "Quand le build et les contrôles passent sur la branche fusionnée",
+        "Quand il n'y a pas de conflit",
+        "Quand la pull request est ouverte"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Des morceaux justes peuvent former un tout faux.",
+      "explain": "La preuve porte sur le résultat intégré."
+    }
+  ]
+}

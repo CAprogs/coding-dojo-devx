@@ -1,0 +1,61 @@
+{
+  "intro": "Toutes les réponses doivent être justes pour ouvrir l'étape suivante. Autant d'essais que tu veux.",
+  "questions": [
+    {
+      "q": "Laquelle est une bonne règle métier ?",
+      "options": [
+        "Les adresses doivent être propres",
+        "Une adresse n'est affichée que si rue et code postal sont présents",
+        "Les données doivent être de qualité",
+        "L'agent doit faire attention aux adresses"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Peux-tu écrire le test qui échoue ?",
+      "explain": "Une règle testable devient un test unitaire au Kata 3."
+    },
+    {
+      "q": "Quelles lignes de l'échantillon sont des expositions en cours, sans créneau ?",
+      "options": [
+        "`sample-007` et `008`",
+        "`sample-010` à `012`",
+        "`sample-014`",
+        "`sample-001` à `005`"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Elles ont une période, pas d'horaire.",
+      "explain": "Elles ont lieu aujourd'hui, contrairement à `sample-013` qui commence plus tard."
+    },
+    {
+      "q": "Quel est le livrable de l'atelier ?",
+      "options": [
+        "L'extension de canvas",
+        "Une capture d'écran",
+        "`docs/business-rules.md`",
+        "Un nouveau mart"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Il doit être versionné et lisible par un agent.",
+      "explain": "Le canvas est l'outil ; le document versionné est le livrable."
+    },
+    {
+      "q": "Sans canvas disponible, que fais-tu ?",
+      "options": [
+        "Je saute l'atelier",
+        "Je rédige le même document avec le mode Agent de VS Code",
+        "J'attends la mise à jour",
+        "Je passe les règles au chat sans les écrire"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Le livrable ne change pas.",
+      "explain": "L'outil est remplaçable, la trace écrite ne l'est pas."
+    }
+  ]
+}
