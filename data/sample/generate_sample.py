@@ -14,6 +14,8 @@ import duckdb
 
 PARIS = ZoneInfo("Europe/Paris")
 OUTPUT = Path(__file__).parent / "events_sample.parquet"
+# Central, north, the 16th with its second postal code, and one suburb outside Paris
+ZIPCODES = ("75011", "75004", "75019", "75116", "75011", "93100")
 
 
 def slot(day: datetime, start_hour: int, duration_hours: int = 2) -> str:
@@ -40,7 +42,7 @@ def event(idx: int, **overrides: Any) -> dict[str, Any]:
         "cover_credit": None,
         "address_name": "Maison des Exemples",
         "address_street": f"{idx} rue de l'Exemple",
-        "address_zipcode": "75011",
+        "address_zipcode": ZIPCODES[idx % len(ZIPCODES)],
         "lon": 2.37 + idx / 1000,
         "lat": 48.86 + idx / 1000,
         "pmr": 0,
