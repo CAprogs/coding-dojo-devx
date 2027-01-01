@@ -1,0 +1,31 @@
+models:
+  - name: agg_events_by_arrondissement
+    description: "Current and today's events per arrondissement: 1 to 20, 'outside Paris', or 'unknown' without an address."
+    columns:
+      - name: arrondissement
+        data_tests:
+          - unique
+          - not_null
+      - name: nb_events
+        data_tests:
+          - not_null
+
+unit_tests:
+  - name: dn7_postal_codes_map_to_arrondissements
+    model: agg_events_by_arrondissement
+    given:
+      - input: ref('dim_events')
+        format: dict
+        rows:
+          - {full_address: "1 rue A 75004", is_happening_today: true}
+          - {full_address: "2 rue B 75116", is_happening_today: false}
+          - {full_address: "3 rue C 75016", is_happening_today: true}
+          - {full_address: "4 rue D 93100", is_happening_today: false}
+          - {full_address: null, is_happening_today: false}
+    expect:
+      format: dict
+      rows:
+        - {arrondissement: "4", nb_events: 1, nb_today: 1}
+        - {arrondissement: "16", nb_events: 2, nb_today: 1}
+        - {arrondissement: "outside Paris", nb_events: 1, nb_today: 0}
+        - {arrondissement: "unknown", nb_events: 1, nb_today: 0}

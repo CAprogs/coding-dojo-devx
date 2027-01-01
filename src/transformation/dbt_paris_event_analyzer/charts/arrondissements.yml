@@ -1,0 +1,27 @@
+title: Events by arrondissement
+notes: Where the current events are, from the marts layer.
+
+queries:
+  arrondissements:
+    sql: |
+      SELECT arrondissement, nb_events, nb_today
+      FROM {{ ref('agg_events_by_arrondissement') }}
+      ORDER BY nb_events DESC, arrondissement ASC
+
+charts:
+  events_by_arrondissement:
+    type: bar
+    query: arrondissements
+    title: Current Events
+    x: arrondissement
+    y: nb_events
+    field_labels:
+      nb_events: Events
+  arrondissement_table:
+    type: table
+    query: arrondissements
+    title: Current and Today
+
+rows:
+  - events_by_arrondissement
+  - arrondissement_table
