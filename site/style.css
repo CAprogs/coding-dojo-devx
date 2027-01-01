@@ -479,3 +479,22 @@ details.info > :last-child { padding-bottom: var(--esp-2); }
   .header { position: static; }
   .nav, .tree-column { position: static; max-height: none; }
 }
+
+/* ---------------------------------------------------------------- Accounts and progress board */
+.profile-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 16px; }
+.profile-links .link-button { min-height: 44px; }
+.facilitator { margin-top: var(--esp-3); border-top: 1px solid var(--trait); }
+.facilitator .button { margin-top: 12px; }
+.board-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 32px; }
+.board-toolbar label { display: block; font-weight: 700; }
+.board-toolbar select, .board-toolbar input { min-height: 44px; padding: 0 12px; border: 2px solid currentColor; background: var(--bg); color: inherit; font: inherit; }
+.board-toolbar form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.board-toolbar .actions { align-items: center; margin: 0; }
+.board-toolbar .button { min-height: 44px; cursor: pointer; }
+.board-message { min-height: 1.5em; font-weight: 700; overflow-wrap: anywhere; }
+.board { border-collapse: collapse; width: 100%; font-size: 15px; }
+.board th, .board td { padding: 8px 6px; border-bottom: 1px solid var(--trait); text-align: center; white-space: nowrap; }
+.board th[scope="row"], .board th:first-child { text-align: left; }
+.board tr.self { font-weight: 700; }
+.board-actions .link-button { margin-inline: 6px; min-height: 36px; }
+@media (min-width: 861px) { .board .board-actions { position: sticky; right: 0; background: var(--bg); } }

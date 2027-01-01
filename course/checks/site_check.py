@@ -62,7 +62,7 @@ def check_link(target: str, source: Path, base: Path, steps: set[int]) -> None:
     """Checks one internal link, relative to the folder of the page that shows it."""
     if target.startswith("#/"):
         parts = target[2:].split("/")
-        known = parts[0] in {"", "backlog", "animer", "fichiers"}
+        known = parts[0] in {"", "backlog", "animer", "fichiers", "suivi"}
         if parts[0] == "etape":
             known = len(parts) > 1 and parts[1].isdigit() and int(parts[1]) in steps
         check(known, f"{source}: unknown route {target}")

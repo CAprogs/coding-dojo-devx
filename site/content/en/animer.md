@@ -15,6 +15,15 @@ The dojo can be followed **on your own** with this site. This page is for whoeve
 | Kata 2 | 2:30 | 60 min | Kata 5 | 3:05 | 25 min |
 | Canvas workshop | 3:30 | 30 min | Retrospective | 3:30 | 30 min |
 
+## Accounts and cohort progress
+
+1. In **Display → Facilitator mode**, enter the facilitator code. "Facilitate", the slides and the board actions appear.
+2. In [Cohort progress](#/suivi), create a cohort, then **copy the invitation link** and share it.
+3. Everyone creates an account with a nickname (no full name) and a password used nowhere else.
+4. From the same board: reset a progress, set a new password for a forgotten one, delete an account, or delete the cohort after the training.
+
+Leave facilitator mode on a shared machine. Change the code in the Supabase SQL editor with `select private.set_facilitator_code('…');` (at least 12 characters): connected facilitators are then signed out.
+
 ## Ten days before
 
 Copilot and VS Code change every month.
@@ -23,6 +32,7 @@ Copilot and VS Code change every month.
 - [ ] If tool names changed, update `READ_ONLY_TOOLS` in `course/checks/kata_check.py` and `course/templates/reviewer.agent.md`.
 - [ ] Ask the Copilot administrator: Agent mode enabled, credit budget per person and its alert, "MCP servers in Copilot" policy for your seat.
 - [ ] Check that branches `kata-1` to `kata-5` and `kata-solution` are pushed to GitHub.
+- [ ] Check that the Supabase project is not paused (free plan: paused after a week without activity).
 
 ## The week before
 

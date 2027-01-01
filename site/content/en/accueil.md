@@ -10,6 +10,6 @@ Follow the steps in order. Each one ends with a quiz that opens the next. The co
 
 ## Your progress
 
-Your ticked boxes and passed quizzes stay in this browser, filed under your first name or nickname. Nothing is sent.
+Without an account, your ticked boxes and passed quizzes stay in this browser, filed under your first name or nickname: nothing is sent. In a room, with your cohort code, you create an account (nickname and password): your progress follows you from one browser to another and your cohort can see it.
 
 To change computers, or to move from the online site to the local one, use **Export my progress** then **Import progress** at the bottom of the page.
