@@ -1,0 +1,60 @@
+title: Today in Paris
+notes: Events happening today and the most frequent tags, from the marts layer.
+
+queries:
+  kpis:
+    sql: |
+      SELECT
+        count(*) FILTER (WHERE is_happening_today) AS today_events,
+        count(*) AS current_events,
+        count(*) FILTER (WHERE is_happening_today AND is_accessible) AS accessible_today
+      FROM {{ ref('dim_events') }}
+  tags:
+    sql: |
+      SELECT tag, nb_events
+      FROM {{ ref('agg_events_by_tag') }}
+      ORDER BY nb_events DESC, tag ASC
+      LIMIT 10
+  agenda:
+    sql: |
+      SELECT
+        title,
+        full_address AS address,
+        price_type AS price,
+        strftime(next_start_at, '%H:%M') AS starts_at
+      FROM {{ ref('fct_today_events') }}
+      ORDER BY rank DESC
+
+charts:
+  today_events:
+    type: kpi
+    query: kpis
+    value: today_events
+    label: Events today
+  current_events:
+    type: kpi
+    query: kpis
+    value: current_events
+    label: Current events
+  accessible_today:
+    type: kpi
+    query: kpis
+    value: accessible_today
+    label: Accessible today
+  top_tags:
+    type: bar
+    query: tags
+    title: Top Tags
+    x: tag
+    y: nb_events
+    field_labels:
+      nb_events: Events
+  agenda_table:
+    type: table
+    query: agenda
+    title: Today's Agenda
+
+rows:
+  - cols: [today_events, current_events, accessible_today]
+  - top_tags
+  - agenda_table
