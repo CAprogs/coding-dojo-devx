@@ -15,6 +15,15 @@ Le dojo se suit **en autonomie** avec ce site. Cette page sert à qui l'anime en
 | Kata 2 | 2:30 | 60 min | Kata 5 | 3:05 | 25 min |
 | Atelier Canvas | 3:30 | 30 min | REX et ouverture | 3:30 | 30 min |
 
+## Comptes et suivi de la promotion
+
+1. Dans **Affichage → Mode animateur**, saisis le code animateur. « Animer », les diapos et les actions du suivi apparaissent.
+2. Dans [Suivi de la promotion](#/suivi), crée une promotion, puis **copie le lien d'invitation** et partage-le.
+3. Chacun crée son compte avec un pseudo (pas de nom complet) et un mot de passe qui ne sert nulle part ailleurs.
+4. Depuis le même tableau : réinitialiser une progression, redéfinir un mot de passe oublié, supprimer un compte, ou supprimer la promotion après la formation.
+
+Quitte le mode animateur sur un poste partagé. Le code se change dans l'éditeur SQL de Supabase avec `select private.set_facilitator_code('…');` (12 caractères minimum) : les animateurs connectés sont alors déconnectés.
+
 ## Dix jours avant
 
 Copilot et VS Code changent tous les mois.
@@ -23,6 +32,7 @@ Copilot et VS Code changent tous les mois.
 - [ ] Si des noms d'outils ont changé, mettre à jour `READ_ONLY_TOOLS` dans `course/checks/kata_check.py` et `course/templates/reviewer.agent.md`.
 - [ ] Demander à l'administrateur Copilot : mode Agent activé, budget de crédits par personne et son alerte, politique « MCP servers in Copilot » pour votre siège.
 - [ ] Vérifier que les branches `kata-1` à `kata-5` et `kata-solution` sont poussées sur GitHub.
+- [ ] Vérifier que le projet Supabase n'est pas en pause (offre gratuite : pause après une semaine sans activité).
 
 ## La semaine précédente
 

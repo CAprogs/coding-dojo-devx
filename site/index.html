@@ -41,11 +41,12 @@
   </div>
 
   <footer class="footer">
-    <p data-i18n="footer.saved"></p>
+    <p id="footer-saved" data-i18n="footer.saved"></p>
     <button type="button" class="link-button" id="export-button" data-i18n="backup.export"></button>
     <button type="button" class="link-button" id="import-button" data-i18n="backup.import"></button>
     <input type="file" id="import-file" accept=".json,application/json" hidden>
     <button type="button" class="link-button" id="reset-button" data-i18n="footer.reset"></button>
+    <button type="button" class="link-button" id="delete-button" data-i18n="footer.delete" hidden></button>
   </footer>
 
   <noscript><p style="padding:24px">Ce site a besoin de JavaScript. / This site needs JavaScript.</p></noscript>
@@ -54,17 +55,28 @@
     <form id="profile-form" novalidate>
       <h2 id="profile-title" data-i18n="profile.title"></h2>
       <p data-i18n="profile.why"></p>
-      <p class="small" data-i18n="profile.local"></p>
+      <p class="small" id="profile-local" data-i18n="profile.local"></p>
       <div id="profile-existing-block" hidden>
         <h3 data-i18n="profile.returning"></h3>
         <ul id="profile-existing" class="profile-list"></ul>
       </div>
       <label for="profile-name" data-i18n="profile.field"></label>
       <input id="profile-name" name="name" type="text" maxlength="40" autocomplete="given-name" required>
+      <div id="profile-account" hidden>
+        <label for="profile-code" data-i18n="profile.code"></label>
+        <input id="profile-code" name="code" type="text" maxlength="16" autocomplete="off" spellcheck="false">
+        <label for="profile-password" data-i18n="profile.password"></label>
+        <input id="profile-password" name="password" type="password" maxlength="72" autocomplete="current-password">
+      </div>
       <p id="profile-message" class="profile-message" aria-live="polite"></p>
       <div class="actions">
-        <button type="submit" class="button" data-i18n="profile.submit"></button>
+        <button type="submit" class="button" id="profile-submit" data-i18n="profile.submit"></button>
+        <button type="button" id="profile-create" class="button outline" hidden data-i18n="profile.create"></button>
         <button type="button" id="profile-close" class="button outline" hidden data-i18n="cancel"></button>
+      </div>
+      <div class="profile-links">
+        <button type="button" id="profile-mode" class="link-button" data-i18n="profile.withAccount"></button>
+        <button type="button" id="profile-facilitator" class="link-button" data-i18n="facilitator.iAm"></button>
       </div>
     </form>
   </dialog>
@@ -73,6 +85,16 @@
     <h2 id="settings-title" data-i18n="settings.title"></h2>
     <p data-i18n="settings.intro"></p>
     <div id="settings-fields"></div>
+    <form id="facilitator-form" class="facilitator" hidden>
+      <h3 data-i18n="facilitator.title"></h3>
+      <div id="facilitator-login">
+        <label for="facilitator-code" data-i18n="facilitator.code"></label>
+        <input id="facilitator-code" type="password" autocomplete="off">
+        <button type="submit" class="button" data-i18n="facilitator.enter"></button>
+      </div>
+      <button type="button" class="button outline" id="facilitator-leave" data-i18n="facilitator.leave"></button>
+      <p id="facilitator-message" class="profile-message" aria-live="polite"></p>
+    </form>
     <div class="actions">
       <button type="button" class="button" id="settings-close" data-i18n="close"></button>
       <button type="button" class="button outline" id="settings-default" data-i18n="settings.defaults"></button>
@@ -83,6 +105,10 @@
   <script src="profil.js"></script>
   <script src="reglages.js"></script>
   <script src="sauvegarde.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="sync.js"></script>
+  <script src="suivi.js"></script>
   <script src="vendor/marked.min.js"></script>
   <script src="vendor/purify.min.js"></script>
   <script src="app.js"></script>

@@ -18,6 +18,9 @@
 | 2. Quality, viz, Agents window, retrospective | Kata 3 (tests, hooks, model router), Kata 4 (dbt-charts and skills), Agents window lab, Kata 5 (parallel end-to-end), retrospective |
 
 - Follow it in a room or on your own: progress is kept in your browser and can be exported to a file.
+- With a cohort code from a facilitator, a nickname and a password keep your progress across browsers. Supabase
+  stores that nickname, a password hash, your ticked tasks and passed quizzes; your cohort and the facilitators
+  can see your progress. **Delete my profile** at the bottom of the site removes it all.
 - Each kata starts from its branch, `kata-1` to `kata-5`. Fork with **all branches**. `kata-solution` holds the complete solution.
 - Facilitators: the [facilitation guide](https://caprogs.github.io/coding-dojo-devx/#/animer) links the two slide decks in `site/deck/`.
 - Offline: `uv run just site` serves the website on <http://localhost:8080>.

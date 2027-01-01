@@ -10,6 +10,6 @@ Suis les étapes dans l'ordre. Chacune se termine par un QCM qui ouvre la suivan
 
 ## Ta progression
 
-Tes cases cochées et tes QCM validés restent dans ce navigateur, rangés sous ton prénom ou pseudo. Rien n'est envoyé.
+Sans compte, tes cases cochées et tes QCM validés restent dans ce navigateur, rangés sous ton prénom ou pseudo : rien n'est envoyé. En salle, avec le code de ta promotion, tu crées un compte (pseudo et mot de passe) : ta progression te suit d'un navigateur à l'autre et ta promotion peut la voir.
 
 Pour changer d'ordinateur, ou passer du site en ligne au site local, utilise **Exporter ma progression** puis **Importer une progression** en bas de page.

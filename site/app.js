@@ -33,6 +33,11 @@
   }
 
   function save() {
+    persist();
+    DojoCloud.changed();
+  }
+
+  function persist() {
     try { localStorage.setItem(storeKey(), JSON.stringify(state)); } catch (_) { /* memory only */ }
   }
 
@@ -198,7 +203,8 @@
     nav.append(el('ul', {},
       el('li', {}, navLink('#/backlog', t('nav.backlog'), null, route.name === 'backlog')),
       el('li', {}, navLink('#/fichiers', t('nav.files'), null, route.name === 'fichiers')),
-      el('li', {}, navLink('#/animer', t('nav.facilitate'), null, route.name === 'animer'))));
+      DojoCloud.enabled ? el('li', {}, navLink('#/suivi', t('nav.board'), null, route.name === 'suivi')) : null,
+      DojoCloud.isFacilitator() ? el('li', {}, navLink('#/animer', t('nav.facilitate'), null, route.name === 'animer')) : null));
     nav.append(el('div', { class: 'legend' },
       el('p', { class: 'legend-title' }, t('legend.title')),
       el('ul', {}, ['lock', 'open', 'done'].map((name) => el('li', {}, picto(name), el('span', {}, t(`legend.${name}`)))))));
@@ -718,7 +724,9 @@
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (parts[0] === 'etape' && /^\d+$/.test(parts[1] || '')) return { name: 'etape', n: Number(parts[1]) };
     if (parts[0] === 'fichiers') return { name: 'fichiers', slug: parts[1] || '' };
-    if (parts[0] === 'backlog' || parts[0] === 'animer') return { name: parts[0] };
+    if (parts[0] === 'backlog' || parts[0] === 'suivi') return { name: parts[0] };
+    if (parts[0] === 'animer' && DojoCloud.isFacilitator()) return { name: 'animer' };
+    if (parts[0] === 'animer') return { name: 'missing' };
     return { name: 'home' };
   }
 
@@ -756,12 +764,16 @@
       } else if (current.name === 'animer') {
         page = await renderMarkdownPage('animer', 'facilitate.title');
         title = `${t('nav.facilitate')} · ${title}`;
-      } else page = await renderHome();
+      } else if (current.name === 'suivi') {
+        page = DojoBoard.render({ el, picto, course, t });
+        title = `${t('nav.board')} · ${title}`;
+      } else if (current.name === 'missing') page = notFound();
+      else page = await renderHome();
     } catch (error) {
       page = el('div', {}, el('h1', {}, t('error.title')), el('p', {}, t('error.load', { message: error.message })));
     }
     if (ticket !== rendering) return;
-    main.classList.toggle('wide', current.name === 'fichiers');
+    main.classList.toggle('wide', current.name === 'fichiers' || current.name === 'suivi');
     main.replaceChildren(page);
     document.title = title;
     if (keepPosition) {
@@ -817,11 +829,25 @@
       await route();
       alert(t('backup.imported'));
     });
-    $('#reset-button').addEventListener('click', () => {
+    $('#delete-button').addEventListener('click', async () => {
+      const name = DojoProfile.active();
+      if (!confirm(t('footer.confirmDelete', { name }))) return;
+      if (DojoCloud.account) {
+        try { await DojoCloud.destroy(); } catch (_) { alert(t('cloud.failed')); }
+        return;
+      }
+      DojoProfile.forget(name);
+      location.reload();
+    });
+    $('#reset-button').addEventListener('click', async () => {
       if (!confirm(t('footer.confirmReset'))) return;
+      // The shared copy first, or the next synchronisation would bring the progress back.
+      if (DojoCloud.account) {
+        try { await DojoCloud.reset(); } catch (_) { alert(t('cloud.failed')); return; }
+      }
       state = DojoBackup.clean({});
       for (const store of [quizOpen, quizAnswers, quizSubmitted]) Object.keys(store).forEach((k) => delete store[k]);
-      save();
+      persist();
       location.hash = '#/';
       route();
     });
@@ -840,6 +866,14 @@
       return;
     }
     loadState();
+    let ready = false;
+    await DojoCloud.start({
+      get: () => state,
+      set: (next) => { state = next; persist(); if (ready) route({ keepPosition: true }); },
+    });
+    // Signing in may have selected another profile than the one loaded above.
+    loadState();
+    ready = true;
     DojoProfile.init();
     DojoSettings.init();
     initFocusMode();

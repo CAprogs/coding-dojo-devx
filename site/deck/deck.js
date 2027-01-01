@@ -2,6 +2,14 @@
 (() => {
   'use strict';
 
+  // The decks are for facilitators: hidden from participants, though their source stays public.
+  let facilitator = false;
+  try { facilitator = Boolean(JSON.parse(localStorage.getItem('dojo-devx-ippon:animateur'))); } catch (_) { /* no storage */ }
+  if (!facilitator) {
+    location.replace('../index.html');
+    return;
+  }
+
   const LANG_KEY = 'dojo-devx-ippon:lang';
   const CHRONO_KEY = `dojo-devx-ippon:deck-chrono:${location.pathname}`;
   const params = new URLSearchParams(location.search);

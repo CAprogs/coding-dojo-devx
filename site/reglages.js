@@ -21,6 +21,33 @@
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(current)); } catch (_) { /* this page only */ } };
   apply();
 
+  function renderFacilitator() {
+    const form = document.getElementById('facilitator-form');
+    const on = DojoCloud.isFacilitator();
+    form.hidden = !DojoCloud.enabled;
+    document.getElementById('facilitator-login').hidden = on;
+    document.getElementById('facilitator-leave').hidden = !on;
+  }
+
+  function initFacilitator() {
+    const message = document.getElementById('facilitator-message');
+    const code = document.getElementById('facilitator-code');
+    const attempt = async (action) => {
+      message.textContent = DojoI18n.t('cloud.wait');
+      try {
+        if (await action() === false) message.textContent = DojoI18n.t('facilitator.refused');
+        else location.reload();
+      } catch (_) {
+        message.textContent = DojoI18n.t('cloud.failed');
+      }
+    };
+    document.getElementById('facilitator-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      attempt(() => DojoCloud.claim(code.value));
+    });
+    document.getElementById('facilitator-leave').addEventListener('click', () => attempt(() => DojoCloud.release()));
+  }
+
   function render() {
     const fields = document.getElementById('settings-fields');
     fields.replaceChildren(...SETTINGS.map((setting) => {
@@ -41,10 +68,13 @@
       }
       return fieldset;
     }));
+    document.getElementById('facilitator-message').textContent = '';
+    renderFacilitator();
   }
 
   function init() {
     const dialog = document.getElementById('settings-dialog');
+    initFacilitator();
     document.getElementById('settings-button').addEventListener('click', () => { render(); dialog.showModal(); });
     document.getElementById('settings-close').addEventListener('click', () => dialog.close());
     document.getElementById('settings-default').addEventListener('click', () => {

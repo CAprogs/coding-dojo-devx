@@ -49,6 +49,46 @@
     return true;
   }
 
+  function forget(name) {
+    const id = identifier(name);
+    write(LIST_KEY, profiles().filter((other) => identifier(other) !== id));
+    try {
+      for (const base of ['v1', 'lien', 'promo']) localStorage.removeItem(`${PREFIX}${base}:${id}`);
+      if (identifier(active()) === id) localStorage.removeItem(ACTIVE_KEY);
+    } catch (_) { /* no storage */ }
+  }
+
+  let accountMode = false;
+
+  function setMode(account) {
+    accountMode = account;
+    const t = DojoI18n.t;
+    $('profile-account').hidden = !account;
+    $('profile-create').hidden = !account;
+    $('profile-existing-block').hidden = account || !profiles().length;
+    for (const [id, key] of [
+      ['profile-submit', account ? 'profile.signIn' : 'profile.submit'],
+      ['profile-mode', account ? 'profile.withoutAccount' : 'profile.withAccount'],
+      ['profile-local', account ? 'profile.shared' : 'profile.local'],
+    ]) {
+      $(id).dataset.i18n = key;
+      $(id).textContent = t(key);
+    }
+    $('profile-message').textContent = '';
+  }
+
+  async function signIn(create) {
+    const message = $('profile-message');
+    message.textContent = DojoI18n.t('cloud.wait');
+    try {
+      await DojoCloud.enter({
+        code: $('profile-code').value, pseudo: $('profile-name').value, password: $('profile-password').value, create,
+      });
+    } catch (error) {
+      message.textContent = DojoI18n.t(error.message);
+    }
+  }
+
   function submit(name) {
     if (!choose(name)) {
       $('profile-message').textContent = DojoI18n.t('profile.empty');
@@ -72,10 +112,14 @@
       item.append(button);
       return item;
     }));
-    $('profile-existing-block').hidden = !list.length;
     $('profile-close').hidden = !active();
-    $('profile-message').textContent = '';
+    $('profile-mode').hidden = !DojoCloud.enabled;
+    $('profile-facilitator').hidden = !DojoCloud.enabled;
+    const invitation = new URLSearchParams(location.search).get('promo') || '';
     $('profile-name').value = '';
+    $('profile-code').value = invitation;
+    $('profile-password').value = '';
+    setMode(DojoCloud.enabled && Boolean(invitation));
     dialog.showModal();
     $('profile-name').focus();
   }
@@ -84,18 +128,37 @@
     const dialog = $('profile-dialog');
     $('profile-form').addEventListener('submit', (event) => {
       event.preventDefault();
-      submit($('profile-name').value);
+      if (accountMode) signIn(false); else submit($('profile-name').value);
     });
+    $('profile-create').addEventListener('click', () => signIn(true));
+    $('profile-mode').addEventListener('click', () => setMode(!accountMode));
+    $('profile-facilitator').addEventListener('click', () => { dialog.close(); $('settings-button').click(); });
     $('profile-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('cancel', (event) => { if (!active()) event.preventDefault(); });
-    $('profile-change').addEventListener('click', open);
+    const account = DojoCloud.account;
+    $('profile-change').addEventListener('click', () => (account ? DojoCloud.leave() : open()));
+    $('delete-button').hidden = !active();
+    if (account) {
+      $('profile-change').dataset.i18n = 'profile.signOut';
+      $('footer-saved').dataset.i18n = 'footer.synced';
+      DojoI18n.apply();
+    }
     if (active()) {
       $('profile-name-shown').textContent = active();
       $('profile-badge').hidden = false;
     }
     // A projected screen (?projection=1) needs no profile.
-    if (!active() && !new URLSearchParams(location.search).has('projection')) open();
+    const params = new URLSearchParams(location.search);
+    const invited = DojoCloud.enabled && params.has('promo') && !account;
+    const expired = DojoCloud.expired;
+    if (invited || expired || (!active() && !params.has('projection') && !DojoCloud.isFacilitator())) open();
+    if (expired) {
+      setMode(true);
+      $('profile-name').value = expired.pseudo;
+      $('profile-code').value = expired.code;
+      $('profile-message').textContent = DojoI18n.t('cloud.expired');
+    }
   }
 
-  window.DojoProfile = { active, key, open, init };
+  window.DojoProfile = { active, clean, choose, forget, key, open, init };
 })();
