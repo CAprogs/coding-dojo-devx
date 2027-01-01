@@ -1,8 +1,8 @@
 """Generate a small synthetic events sample for offline and CI runs.
 
 All events, venues and contacts are fictional. Dates are relative to the current day so that
-`gold.today_events` is never empty. Some rows deliberately exercise the backlog stories
-(course/backlog/): an address without street (DN-2) and ongoing events without occurrences (DN-3).
+today's events are never empty. Some rows deliberately exercise the backlog stories:
+an address without street (DN-2) and ongoing events without occurrences (DN-3).
 """
 
 from datetime import datetime, timedelta

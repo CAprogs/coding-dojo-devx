@@ -7,6 +7,8 @@ set dotenv-load
 export DBT_PROJECT_DIR := "src/transformation/dbt_paris_event_analyzer/"
 export DBT_PROFILES_DIR := "src/transformation/dbt_paris_event_analyzer/profiles/"
 export DCT_PROJECT_DIR := "src/transformation/dbt_paris_event_analyzer/"
+# No anonymous usage statistics from dbt or dct
+export DO_NOT_TRACK := "1"
 
 PROD_DATABASE := "warehouse/prod.duckdb"
 CI_DATABASE := "warehouse/ci.duckdb"
@@ -103,7 +105,7 @@ ingest:
 # Start the whole pipeline on today's real data, then the dashboards (network)
 [group("workflow")]
 final-workflow: ingest dbt-run
-    @uv run dct serve
+    @DCT_WAREHOUSE=../../../warehouse/prod.duckdb uv run dct serve --no-cache
 
 # Check every dashboard in charts/ against the dbt project
 [group("viz")]
@@ -113,7 +115,12 @@ charts-validate: dbt-parse
 # Serve the dashboards on the offline warehouse (long-running)
 [group("viz")]
 charts-serve: dbt-build-ci
-    @uv run dct serve
+    @uv run dct serve --no-cache
+
+# Render a board as text with the rows of its queries, to check the numbers
+[group("viz")]
+charts-render board="charts/today.yml": dbt-build-ci
+    @uv run dct render {{board}} --format text-data --no-cache
 
 # Parse the dbt project: writes target/manifest.json, which dbt-charts reads for ref()
 [group("dbt")]
