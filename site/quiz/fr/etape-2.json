@@ -1,0 +1,90 @@
+{
+  "intro": "Toutes les réponses doivent être justes pour ouvrir l'étape suivante. Autant d'essais que tu veux.",
+  "questions": [
+    {
+      "q": "Dans le modèle staging, d'où vient `event_id` ?",
+      "options": [
+        "De la colonne source `event_id`",
+        "De la colonne source `id`",
+        "D'un numéro de ligne",
+        "De l'`url`"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "La colonne source `event_id` désigne autre chose.",
+      "explain": "La colonne source `event_id` est l'identifiant du gabarit : elle devient `template_id`."
+    },
+    {
+      "q": "Où écrire les conventions de style SQL des modèles dbt ?",
+      "options": [
+        "Dans le `README.md`",
+        "Dans chaque demande au chat",
+        "Dans des instructions scopées avec `applyTo`",
+        "Dans `pyproject.toml`"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Elles ne doivent être chargées que pour certains fichiers.",
+      "explain": "Le contexte n'est consommé que lorsqu'on touche aux modèles."
+    },
+    {
+      "q": "Pourquoi convertir les créneaux avec `timezone('Europe/London', …)` ?",
+      "options": [
+        "Les événements ont lieu à Londres",
+        "Les décalages de la source ont une heure d'écart avec paris.fr",
+        "DuckDB ne connaît pas Europe/Paris",
+        "Pour obtenir de l'UTC"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "C'est une connaissance que les données ne montrent pas.",
+      "explain": "Cette règle doit être écrite : l'agent ne peut pas la deviner."
+    },
+    {
+      "q": "Combien de créneaux l'échantillon produit-il ?",
+      "options": [
+        "16",
+        "15",
+        "12",
+        "4"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Certains événements en ont deux, quatre n'en ont aucun.",
+      "explain": "15 créneaux ; `sample-010` à `sample-013` n'en ont pas."
+    },
+    {
+      "q": "Qu'est-ce qui a sa place dans `AGENTS.md` ?",
+      "options": [
+        "Les commandes exactes",
+        "Une copie du `README`",
+        "La définition de « fini »",
+        "La documentation de toutes les colonnes"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "hint": "Court, vérifiable, non devinable.",
+      "explain": "Chaque ligne coûte du contexte à chaque demande."
+    },
+    {
+      "q": "Comment vérifier que tes instructions ont été prises en compte ?",
+      "options": [
+        "Demander à l'agent s'il les a lues",
+        "Regarder les références de la réponse",
+        "Relancer VS Code",
+        "Compter les lignes générées"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "La preuve est dans l'interface, pas dans la parole du modèle.",
+      "explain": "Les fichiers chargés apparaissent dans les références."
+    }
+  ]
+}

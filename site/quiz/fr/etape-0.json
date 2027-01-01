@@ -1,0 +1,76 @@
+{
+  "intro": "Toutes les réponses doivent être justes pour ouvrir l'étape suivante. Autant d'essais que tu veux.",
+  "questions": [
+    {
+      "q": "En PDD, que fais-tu avant que l'agent écrive du code ?",
+      "options": [
+        "Je lance la demande et je recommence si besoin",
+        "Je spécifie, puis j'approuve un plan",
+        "Je choisis le plus gros modèle",
+        "J'écris moi-même la moitié du code"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "La boucle a quatre temps, le code n'arrive qu'en troisième.",
+      "explain": "Spécifier, planifier, générer, prouver."
+    },
+    {
+      "q": "Quel fichier est lu à chaque demande sur ce repo ?",
+      "options": [
+        "`AGENTS.md`",
+        "`README.md`",
+        "`pyproject.toml`",
+        "`LICENSE`"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Il porte le nom de ceux à qui il s'adresse.",
+      "explain": "`AGENTS.md` porte les commandes, la définition de « fini » et les interdits."
+    },
+    {
+      "q": "Qu'est-ce qui garantit quelque chose même si le modèle ignore une consigne ?",
+      "options": [
+        "Une phrase en majuscules dans `AGENTS.md`",
+        "Un hook qui refuse l'action",
+        "Un test exécuté par la CI",
+        "Un prompt file détaillé"
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "hint": "Cherche ce qui s'exécute, pas ce qui se lit.",
+      "explain": "Les consignes orientent ; hooks, tests, permissions et CI imposent."
+    },
+    {
+      "q": "Au niveau « vibe coding », quelle est la preuve que le travail marche ?",
+      "options": [
+        "Des tests unitaires vus rouges puis verts",
+        "La revue du diff par une autre personne",
+        "« Ça a l'air de marcher »",
+        "La CI"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Relis la colonne de droite de l'échelle.",
+      "explain": "Acceptable pour un prototype jetable, pas pour un modèle qui alimente un produit."
+    },
+    {
+      "q": "La preuve échoue. Que fais-tu ?",
+      "options": [
+        "Je réponds « essaie encore » jusqu'au vert",
+        "Je retire le test qui gêne",
+        "Je revois la spec ou le code à partir de l'erreur",
+        "J'accepte, le reste passe"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "L'erreur est une information.",
+      "explain": "L'échec dit si c'est la demande ou l'implémentation qui est fausse."
+    }
+  ]
+}

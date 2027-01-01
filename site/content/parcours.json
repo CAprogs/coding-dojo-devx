@@ -1,0 +1,240 @@
+{
+  "sessions": [
+    {
+      "n": 1,
+      "title": {
+        "fr": "Séance 1 | Fondations, briques agentiques, modélisation",
+        "en": "Session 1 | Foundations, agentic building blocks, modelling"
+      }
+    },
+    {
+      "n": 2,
+      "title": {
+        "fr": "Séance 2 | Qualité, viz, Agents window, REX",
+        "en": "Session 2 | Quality, viz, Agents window, retrospective"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 0,
+      "session": 1,
+      "slug": "00-introduction",
+      "duration": "30 min",
+      "short": {
+        "fr": "Introduction",
+        "en": "Introduction"
+      },
+      "title": {
+        "fr": "PDD et briques agentiques",
+        "en": "PDD and agentic building blocks"
+      },
+      "heading": {
+        "fr": "PDD | et briques agentiques",
+        "en": "PDD | and agentic building blocks"
+      },
+      "summary": {
+        "fr": "La boucle spec, plan, code, preuve et les briques qu'on va poser une à une.",
+        "en": "The spec, plan, code, proof loop and the building blocks we add one by one."
+      }
+    },
+    {
+      "n": 1,
+      "session": 1,
+      "slug": "01-setup",
+      "duration": "25 min",
+      "short": {
+        "fr": "Setup",
+        "en": "Setup"
+      },
+      "title": {
+        "fr": "Setup du poste",
+        "en": "Machine setup"
+      },
+      "heading": {
+        "fr": "Setup | du poste",
+        "en": "Machine | setup"
+      },
+      "summary": {
+        "fr": "Outils, repo, branches : jusqu'à PREFLIGHT OK.",
+        "en": "Tools, repository, branches: up to PREFLIGHT OK."
+      }
+    },
+    {
+      "n": 2,
+      "session": 1,
+      "slug": "02-kata-1-staging",
+      "duration": "1 h 05",
+      "short": {
+        "fr": "Kata 1 · Staging",
+        "en": "Kata 1 · Staging"
+      },
+      "title": {
+        "fr": "Kata 1 : le staging en mode Agent",
+        "en": "Kata 1: staging in Agent mode"
+      },
+      "heading": {
+        "fr": "Kata 1 | le staging en mode Agent",
+        "en": "Kata 1 | staging in Agent mode"
+      },
+      "summary": {
+        "fr": "Les deux modèles staging avec Copilot, puis AGENTS.md et des instructions scopées.",
+        "en": "The two staging models with Copilot, then AGENTS.md and scoped instructions."
+      }
+    },
+    {
+      "n": 3,
+      "session": 1,
+      "slug": "03-kata-2-marts",
+      "duration": "1 h",
+      "short": {
+        "fr": "Kata 2 · Marts",
+        "en": "Kata 2 · Marts"
+      },
+      "title": {
+        "fr": "Kata 2 : les marts en PDD",
+        "en": "Kata 2: marts with PDD"
+      },
+      "heading": {
+        "fr": "Kata 2 | les marts en PDD",
+        "en": "Kata 2 | marts with PDD"
+      },
+      "summary": {
+        "fr": "Spec, plan approuvé, puis intermediate et marts. La méthode devient un prompt file.",
+        "en": "Spec, approved plan, then intermediate and marts. The method becomes a prompt file."
+      }
+    },
+    {
+      "n": 4,
+      "session": 1,
+      "slug": "04-canvas",
+      "duration": "30 min",
+      "short": {
+        "fr": "Canvas",
+        "en": "Canvas"
+      },
+      "title": {
+        "fr": "Atelier Canvas : règles métier",
+        "en": "Canvas workshop: business rules"
+      },
+      "heading": {
+        "fr": "Atelier Canvas | règles métier",
+        "en": "Canvas workshop | business rules"
+      },
+      "summary": {
+        "fr": "Règles métier et dictionnaire de données, co-écrits dans un canvas.",
+        "en": "Business rules and data dictionary, co-written in a canvas."
+      }
+    },
+    {
+      "n": 5,
+      "session": 2,
+      "slug": "05-kata-3-qualite",
+      "duration": "50 min",
+      "short": {
+        "fr": "Kata 3 · Qualité",
+        "en": "Kata 3 · Quality"
+      },
+      "title": {
+        "fr": "Kata 3 : tests, hooks, model router",
+        "en": "Kata 3: tests, hooks, model router"
+      },
+      "heading": {
+        "fr": "Kata 3 | tests, hooks, routeur",
+        "en": "Kata 3 | tests, hooks, router"
+      },
+      "summary": {
+        "fr": "Des règles métier aux tests unitaires, puis des garde-fous automatiques.",
+        "en": "From business rules to unit tests, then automatic guardrails."
+      }
+    },
+    {
+      "n": 6,
+      "session": 2,
+      "slug": "06-kata-4-viz",
+      "duration": "1 h",
+      "short": {
+        "fr": "Kata 4 · Viz",
+        "en": "Kata 4 · Viz"
+      },
+      "title": {
+        "fr": "Kata 4 : dbt-charts et Skills",
+        "en": "Kata 4: dbt-charts and Skills"
+      },
+      "heading": {
+        "fr": "Kata 4 | dbt-charts et Skills",
+        "en": "Kata 4 | dbt-charts and Skills"
+      },
+      "summary": {
+        "fr": "Un tableau de bord versionné, validé par la CLI, et un skill réutilisable.",
+        "en": "A versioned dashboard, validated by the CLI, and a reusable skill."
+      }
+    },
+    {
+      "n": 7,
+      "session": 2,
+      "slug": "07-labo-agents",
+      "duration": "50 min",
+      "short": {
+        "fr": "Labo Agents",
+        "en": "Agents lab"
+      },
+      "title": {
+        "fr": "Labo : Agents window",
+        "en": "Lab: Agents window"
+      },
+      "heading": {
+        "fr": "Labo | Agents window",
+        "en": "Lab | Agents window"
+      },
+      "summary": {
+        "fr": "Sessions parallèles, worktrees, revue de diff et agent reviewer.",
+        "en": "Parallel sessions, worktrees, diff review and a reviewer agent."
+      }
+    },
+    {
+      "n": 8,
+      "session": 2,
+      "slug": "08-kata-5-parallele",
+      "duration": "25 min",
+      "short": {
+        "fr": "Kata 5 · Parallèle",
+        "en": "Kata 5 · Parallel"
+      },
+      "title": {
+        "fr": "Kata 5 : end-to-end en parallèle",
+        "en": "Kata 5: end to end, in parallel"
+      },
+      "heading": {
+        "fr": "Kata 5 | end-to-end en parallèle",
+        "en": "Kata 5 | end to end, in parallel"
+      },
+      "summary": {
+        "fr": "Deux ou trois stories menées de front, une par worktree.",
+        "en": "Two or three stories at once, one per worktree."
+      }
+    },
+    {
+      "n": 9,
+      "session": 2,
+      "slug": "09-bilan",
+      "duration": "30 min",
+      "short": {
+        "fr": "Bilan",
+        "en": "Wrap-up"
+      },
+      "title": {
+        "fr": "REX et ouverture",
+        "en": "Retrospective and next steps"
+      },
+      "heading": {
+        "fr": "REX | et ouverture",
+        "en": "Retrospective | and next steps"
+      },
+      "summary": {
+        "fr": "Ce qui a marché, la scorecard et un engagement chacun.",
+        "en": "What worked, the scorecard and one commitment each."
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "intro": "Every answer must be right to open the next step. As many tries as you like.",
+  "questions": [
+    {
+      "q": "Where does your Kata 1 branch start from?",
+      "options": [
+        "`upstream/main`",
+        "`upstream/kata-1`",
+        "`upstream/kata-solution`",
+        "`origin/lab-1`"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Each kata has its starting branch.",
+      "explain": "`kata-N` holds the starting code of kata N."
+    },
+    {
+      "q": "Why does a plain `dbt build` fail here?",
+      "options": [
+        "`uv` does not install dbt",
+        "The project directories are set by the `justfile`",
+        "Docker is required",
+        "A `.env` file is required"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Look at the variables exported at the top of the `justfile`.",
+      "explain": "Use `uv run just <recipe>`."
+    },
+    {
+      "q": "What does the first preflight need?",
+      "options": [
+        "Docker",
+        "Cloud credentials",
+        "uv",
+        "Network access for the downloads"
+      ],
+      "answer": [
+        2,
+        3
+      ],
+      "hint": "Two answers.",
+      "explain": "uv installs everything else; no credentials, no Docker."
+    },
+    {
+      "q": "On the `kata-1` branch, how many `PASS` does the build show?",
+      "options": [
+        "0",
+        "3",
+        "10",
+        "23"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Only one model exists at the start, with two tests.",
+      "explain": "`raw.raw_events` and its `unique` and `not_null` tests."
+    },
+    {
+      "q": "What is the difference between Ask and Agent modes?",
+      "options": [
+        "None, only the tone changes",
+        "Ask answers; Agent acts with tools, under approval",
+        "Agent does not read files",
+        "Ask can run commands, Agent cannot"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "One of them asks you to approve commands.",
+      "explain": "In Agent mode, read each command before approving it."
+    }
+  ]
+}

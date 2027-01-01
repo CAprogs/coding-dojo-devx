@@ -1,0 +1,76 @@
+{
+  "intro": "Toutes les réponses doivent être justes pour ouvrir l'étape suivante. Autant d'essais que tu veux.",
+  "questions": [
+    {
+      "q": "D'où part ta branche du Kata 1 ?",
+      "options": [
+        "`upstream/main`",
+        "`upstream/kata-1`",
+        "`upstream/kata-solution`",
+        "`origin/lab-1`"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Chaque kata a sa branche de départ.",
+      "explain": "`kata-N` contient le code de départ du kata N."
+    },
+    {
+      "q": "Pourquoi `dbt build` tapé directement échoue-t-il ici ?",
+      "options": [
+        "dbt n'est pas installé par `uv`",
+        "Les dossiers du projet sont fixés par le `justfile`",
+        "Il faut Docker",
+        "Il faut un fichier `.env`"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Regarde les variables exportées en tête du `justfile`.",
+      "explain": "Utilise `uv run just <recette>`."
+    },
+    {
+      "q": "De quoi le premier preflight a-t-il besoin ?",
+      "options": [
+        "Docker",
+        "Des identifiants cloud",
+        "uv",
+        "Un accès réseau pour les téléchargements"
+      ],
+      "answer": [
+        2,
+        3
+      ],
+      "hint": "Deux réponses.",
+      "explain": "uv installe tout le reste ; aucun identifiant ni Docker."
+    },
+    {
+      "q": "Sur la branche `kata-1`, combien de `PASS` affiche le build ?",
+      "options": [
+        "0",
+        "3",
+        "10",
+        "23"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Un seul modèle existe au départ, avec deux tests.",
+      "explain": "`raw.raw_events` et ses tests `unique` et `not_null`."
+    },
+    {
+      "q": "Quelle différence entre les modes Ask et Agent ?",
+      "options": [
+        "Aucune, seul le ton change",
+        "Ask répond ; Agent agit avec des outils, sous approbation",
+        "Agent ne lit pas les fichiers",
+        "Ask peut lancer des commandes, pas Agent"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "L'un des deux te demande d'approuver des commandes.",
+      "explain": "En mode Agent, lis chaque commande avant de l'approuver."
+    }
+  ]
+}

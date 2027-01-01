@@ -1,0 +1,62 @@
+{
+  "intro": "Every answer must be right to open the next step. As many tries as you like.",
+  "questions": [
+    {
+      "q": "What limits the number of parallel agents?",
+      "options": [
+        "The number of cores",
+        "Your capacity to review their work",
+        "The screen size",
+        "The git version"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Nothing ships without review.",
+      "explain": "Parallel generation moves the work to review."
+    },
+    {
+      "q": "What do you run in a new worktree?",
+      "options": [
+        "`uv run just worktree-setup`",
+        "`uv run just final-workflow`",
+        "`uv run just ingest`",
+        "`git init`"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "It needs its dependencies and its warehouse.",
+      "explain": "Each worktree builds its own offline warehouse."
+    },
+    {
+      "q": "How do you limit merge conflicts?",
+      "options": [
+        "Pick stories that touch different files",
+        "One YAML file per new model",
+        "Write everything in one file",
+        "Merge without reviewing"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "hint": "Two answers.",
+      "explain": "Task splitting is prepared before starting the agents."
+    },
+    {
+      "q": "When is the work proven?",
+      "options": [
+        "When each session says it is done",
+        "When build and checks pass on the merged branch",
+        "When there is no conflict",
+        "When the pull request is opened"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Correct pieces can make a wrong whole.",
+      "explain": "Proof applies to the integrated result."
+    }
+  ]
+}

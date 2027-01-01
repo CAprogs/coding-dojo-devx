@@ -1,0 +1,75 @@
+{
+  "intro": "Every answer must be right to open the next step. As many tries as you like.",
+  "questions": [
+    {
+      "q": "How does a board query read data?",
+      "options": [
+        "`read_parquet(...)`",
+        "`{{ ref('<mart>') }}`",
+        "`SELECT * FROM raw.raw_events`",
+        "Through a CSV export"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Like a dbt model.",
+      "explain": "`ref()` on a mart keeps lineage and rules in the right place."
+    },
+    {
+      "q": "What does `charts-validate` prove?",
+      "options": [
+        "That the numbers are right",
+        "That syntax and references are valid",
+        "That the board looks good",
+        "That the dbt tests pass"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "It does not know your business question.",
+      "explain": "For the numbers, read the rows of `charts-render`."
+    },
+    {
+      "q": "When does the agent load a skill?",
+      "options": [
+        "On every request, in full",
+        "When its `description` matches, or with `/name`",
+        "Only in CI",
+        "When VS Code starts"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "That is what sets it apart from `AGENTS.md`.",
+      "explain": "Hence the care put into the `description`."
+    },
+    {
+      "q": "The folder is `.github/skills/dbt-chart/`. Which `name`?",
+      "options": [
+        "`chart`",
+        "`dbt-chart`",
+        "`SKILL`",
+        "Any"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Folder and name go together.",
+      "explain": "`name` must match the folder."
+    },
+    {
+      "q": "A new rule: \"hide paid events\". Where does it go?",
+      "options": [
+        "In the chart query",
+        "In a dbt model, with its unit test",
+        "In the skill",
+        "In the layout YAML"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "A board binds columns.",
+      "explain": "A rule inside a chart is neither tested nor reused."
+    }
+  ]
+}

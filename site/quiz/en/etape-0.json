@@ -1,0 +1,76 @@
+{
+  "intro": "Every answer must be right to open the next step. As many tries as you like.",
+  "questions": [
+    {
+      "q": "In PDD, what do you do before the agent writes code?",
+      "options": [
+        "Send the request and retry if needed",
+        "Specify, then approve a plan",
+        "Pick the biggest model",
+        "Write half of the code myself"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The loop has four steps, code comes third.",
+      "explain": "Specify, plan, generate, prove."
+    },
+    {
+      "q": "Which file is read on every request in this repository?",
+      "options": [
+        "`AGENTS.md`",
+        "`README.md`",
+        "`pyproject.toml`",
+        "`LICENSE`"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "It is named after those it speaks to.",
+      "explain": "`AGENTS.md` holds the commands, the definition of done and the hard limits."
+    },
+    {
+      "q": "What guarantees something even if the model ignores an instruction?",
+      "options": [
+        "A sentence in capitals in `AGENTS.md`",
+        "A hook that denies the action",
+        "A test run by CI",
+        "A detailed prompt file"
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "hint": "Look for what runs, not what is read.",
+      "explain": "Instructions steer; hooks, tests, permissions and CI enforce."
+    },
+    {
+      "q": "At the \"vibe coding\" level, what is the proof that the work works?",
+      "options": [
+        "Unit tests seen red then green",
+        "Another person reviews the diff",
+        "\"Looks like it works\"",
+        "CI"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Read the right column of the scale again.",
+      "explain": "Fine for a throwaway prototype, not for a model that feeds a product."
+    },
+    {
+      "q": "The proof fails. What do you do?",
+      "options": [
+        "Answer \"try again\" until green",
+        "Remove the annoying test",
+        "Go back to the spec or the code, from the error",
+        "Accept, the rest passes"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The error is information.",
+      "explain": "The failure tells whether the request or the implementation is wrong."
+    }
+  ]
+}

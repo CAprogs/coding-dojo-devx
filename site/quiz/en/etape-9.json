@@ -1,0 +1,64 @@
+{
+  "intro": "Every answer must be right to open the next step. As many tries as you like.",
+  "questions": [
+    {
+      "q": "What is the best proof to give an agent?",
+      "options": [
+        "A fast, deterministic command it runs itself",
+        "A review at the end of the week",
+        "Its own confirmation",
+        "An encouraging message"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "It must be able to correct itself.",
+      "explain": "The loop closes without you, you review afterwards."
+    },
+    {
+      "q": "A command must never run. What stops it?",
+      "options": [
+        "A \"never do this\" sentence",
+        "Permissions and missing credentials",
+        "A hook that denies the call",
+        "A newer model"
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "hint": "Two answers.",
+      "explain": "The more irreversible the action, the more technical the barrier."
+    },
+    {
+      "q": "What lowers cost without losing quality?",
+      "options": [
+        "A new chat per task",
+        "A model suited to the task",
+        "The whole repository in every request",
+        "Short, scoped instructions"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "hint": "Three answers: think about context.",
+      "explain": "Useless context costs money and distracts."
+    },
+    {
+      "q": "Who decides to merge?",
+      "options": [
+        "The reviewer agent",
+        "CI alone",
+        "A person",
+        "The model router"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Accountability is not delegated.",
+      "explain": "Tools inform the decision; they do not take it."
+    }
+  ]
+}
