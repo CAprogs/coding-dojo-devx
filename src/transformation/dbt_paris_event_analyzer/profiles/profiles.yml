@@ -8,6 +8,8 @@ dbt_paris_event_analyzer:
       extensions:
         - parquet
         - spatial
+      settings:
+        TimeZone: Europe/Paris
     # Offline and CI: reads the generated sample in data/sample/ (see `just sample`)
     ci:
       type: duckdb
@@ -16,6 +18,8 @@ dbt_paris_event_analyzer:
       extensions:
         - parquet
         - spatial
+      settings:
+        TimeZone: Europe/Paris
     # SQLFluff templating only: nothing is read or written
     lint:
       type: duckdb

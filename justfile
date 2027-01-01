@@ -6,11 +6,11 @@ set dotenv-load
 
 export DBT_PROJECT_DIR := "src/transformation/dbt_paris_event_analyzer/"
 export DBT_PROFILES_DIR := "src/transformation/dbt_paris_event_analyzer/profiles/"
+export DCT_PROJECT_DIR := "src/transformation/dbt_paris_event_analyzer/"
 
 PROD_DATABASE := "warehouse/prod.duckdb"
 CI_DATABASE := "warehouse/ci.duckdb"
 INGESTION_ENTRYPOINT := "src/ingestion/main.py"
-WEB_APP_ENTRYPOINT := "app.py"
 SAMPLE_GENERATOR := "data/sample/generate_sample.py"
 
 # Check that this machine can run the whole offline workflow
@@ -100,14 +100,35 @@ duckdb-ui: dbt-run
 ingest:
 		@uv run python {{INGESTION_ENTRYPOINT}}
 
+# Start the whole pipeline on today's real data, then the dashboards (network)
 [group("workflow")]
-expose:
-		@WAREHOUSE_PATH={{PROD_DATABASE}} uv run streamlit run {{WEB_APP_ENTRYPOINT}}
+final-workflow: ingest dbt-run
+    @uv run dct serve
 
-# Start the app on the offline warehouse
-[group("workflow")]
-expose-ci: dbt-build-ci
-		@WAREHOUSE_PATH={{CI_DATABASE}} uv run streamlit run {{WEB_APP_ENTRYPOINT}}
+# Check every dashboard in charts/ against the dbt project
+[group("viz")]
+charts-validate: dbt-parse
+    @if find "$DCT_PROJECT_DIR"charts -name '*.yml' ! -name meta.yml | grep -q .; then uv run dct validate; else echo "No board yet in charts/ (Kata 4)."; fi
 
-[group("workflow")]
-final-workflow: ingest dbt-run expose
+# Serve the dashboards on the offline warehouse (long-running)
+[group("viz")]
+charts-serve: dbt-build-ci
+    @uv run dct serve
+
+# Parse the dbt project: writes target/manifest.json, which dbt-charts reads for ref()
+[group("dbt")]
+dbt-parse:
+    @uv run dbt parse --target ci --quiet
+
+# Prepare a fresh git worktree (dependencies, sample and offline warehouse)
+[group("setup")]
+worktree-setup:
+    @uv sync --locked --all-groups
+    @uv pip install -e . --quiet
+    @just dbt-build-ci
+
+# Serve the participant site on http://localhost:8080
+[group("course")]
+site port="8080":
+    @echo "Participant site: http://localhost:{{port}}"
+    @uv run python -m http.server -d site {{port}} --bind 127.0.0.1

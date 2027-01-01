@@ -1,0 +1,7 @@
+# dbt-charts project root: boards live in charts/ and are checked with `uv run just charts-validate`.
+# The source reuses the dbt profile, on the offline `ci` target built by `just dbt-build-ci`.
+sources:
+  warehouse:
+    type: dbt_profile
+    profile: dbt_paris_event_analyzer
+    target: ci

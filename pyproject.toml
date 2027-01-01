@@ -11,7 +11,7 @@ dependencies = [
     "pendulum>=3.1.0",
     "requests-cache>=1.2.1",
     "rich>=14.0.0",
-    "streamlit>=1.46.0",
+    "dbt-charts==1.0.0",
 ]
 
 [dependency-groups]
